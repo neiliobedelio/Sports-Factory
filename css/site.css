@@ -70,9 +70,11 @@ a{color:var(--brand)}a:hover{color:var(--text)}
  .cols{grid-template-columns:minmax(0,1fr) !important}
  .wrap{padding-left:var(--space-6) !important;padding-right:var(--space-6) !important}
  .chapter{padding-top:var(--space-24) !important}
- .tsf-d-xl{font-size:60px !important}
- .tsf-d-lg{font-size:48px !important}
- .tsf-d-md{font-size:36px !important}
+ .tsf-d,.tsf-headline{font-family:"Bebas Neue","Anybody","Arial Narrow",sans-serif !important;font-weight:400 !important;font-variation-settings:normal !important;letter-spacing:.01em !important;line-height:.92 !important;animation:none !important}
+ .tsf-d-xl{font-size:76px !important}
+ .tsf-d-lg{font-size:64px !important}
+ .tsf-d-md{font-size:48px !important}
+ .tsf-headline{font-size:34px !important}
  .tsf-game{grid-template-columns:96px minmax(0,1fr) !important}
  .tsf-game-time{font-size:24px !important}
  .cols > img, .cols > [data-picture-slot]{min-height:0 !important;height:320px !important}
