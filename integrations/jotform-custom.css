@@ -1,0 +1,21 @@
+/* Paste into Jotform > Form Designer > Styles > Inject Custom CSS.
+   Day by default; follows the device into Night. Source: docs/integrations.md */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap");
+:root { color-scheme: light dark; }
+body, .form-all { background:#FFFFFF; font-family:"Atkinson Hyperlegible Next", system-ui, sans-serif; color:#0B1F1A; box-shadow:none; }
+.form-label { font-size:15px; font-weight:700; color:#0B1F1A; }
+.form-sub-label, .form-description { color:#46605A; font-size:14px; }
+.form-textbox, .form-dropdown, .form-textarea { background:#FFFFFF; color:#0B1F1A; border:1px solid #6E8A82; border-radius:12px; min-height:48px; font-size:17px; }
+.form-textbox:focus, .form-dropdown:focus, .form-textarea:focus { outline:3px solid #005FCC; outline-offset:2px; }
+.form-error-message { background:none; color:#8E1A12; font-weight:700; }
+.form-submit-button { background:#C2134A; color:#FFFFFF; border-radius:999px; padding:14px 28px; font-weight:700; border:0; }
+
+@media (prefers-color-scheme: dark) {
+  body, .form-all { background:#12302A; color:#EEF3F0; }
+  .form-label { color:#EEF3F0; }
+  .form-sub-label, .form-description { color:#A3BDB5; }
+  .form-textbox, .form-dropdown, .form-textarea { background:#0B1F1A; color:#EEF3F0; border-color:#6E9A8E; }
+  .form-textbox:focus, .form-dropdown:focus, .form-textarea:focus { outline-color:#56C8E0; }
+  .form-error-message { color:#FFB4A8; }
+  .form-submit-button { background:#FF5C87; color:#0B1F1A; }
+}
