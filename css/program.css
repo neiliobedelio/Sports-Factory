@@ -78,3 +78,58 @@
  .embed{padding:8px}
  .p-hero{height:300px}
 }
+/* Rosters */
+.rosters{display:flex;flex-direction:column;gap:var(--space-8)}
+.roster-div{display:flex;flex-direction:column;gap:var(--space-4)}
+.roster-div-h{margin:0 var(--space-6);font:700 17px/1.3 var(--font-text);color:var(--text-muted)}
+.roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--space-4)}
+.roster .tsf-core{padding:var(--space-6);height:100%;box-sizing:border-box}
+.roster-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:var(--space-3);margin-bottom:var(--space-3);border-bottom:1px solid var(--line)}
+.roster-head h4{margin:0;font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1;font-variation-settings:"wdth" 100}
+.roster-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:17px;line-height:1.35}
+.roster-list li{min-width:0;overflow-wrap:anywhere}
+@media (max-width: 767px){.roster-div-h{margin:0}.roster-head h4{font-family:"Bebas Neue","Anybody",sans-serif;font-weight:400;font-size:30px}}
+/* Exposure schedule and standings, drawn in our own style */
+.exp-bar{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;margin:0 0 var(--space-4)}
+.exp-bar .ptabs[hidden]{display:none}
+.exp-sample{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:var(--radius-pill);border:1.5px dashed var(--control-border);color:var(--text-muted);font:700 14px/1 var(--font-text);margin-left:auto}
+.exp-sample[hidden]{display:none}
+.exp-msg{margin:0;padding:var(--space-12) 0;text-align:center;color:var(--text-muted)}
+.exp-msg a{font-weight:700}
+.exp-day + .exp-day{margin-top:var(--space-6)}
+.exp-day-h{display:flex;align-items:baseline;gap:12px;margin:0 0 var(--space-2);padding-bottom:var(--space-3);border-bottom:1px solid var(--line)}
+.exp-day-h .bulb{font-size:30px}
+.exp-day-h span.wd{font:700 15px/1 var(--font-text);color:var(--text-muted)}
+.exp-game{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,220px);gap:var(--space-6);align-items:center;padding:var(--space-4) 0}
+.exp-game + .exp-game{border-top:1px solid var(--line)}
+.exp-time{font-size:28px}
+.exp-time small{display:block;margin-top:4px;font:400 14px/1.3 var(--font-text);color:var(--text-muted);text-shadow:none}
+.exp-match{display:grid;gap:6px}
+.exp-team{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:17px}
+.exp-team .nm{overflow-wrap:anywhere}
+.exp-team.won .nm{font-weight:700}
+.exp-team.lost .nm{color:var(--text-muted)}
+.exp-team .bulb{font-size:28px;text-align:right}
+.exp-team.lost .bulb{opacity:.55}
+.exp-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;font-size:14px;color:var(--text-muted)}
+.exp-tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:var(--space-6)}
+.exp-table h3{margin:0 0 var(--space-3);font:700 17px/1.3 var(--font-text)}
+.exp-table .tsf-table td.team{font-weight:700}
+.exp-table .tsf-table tbody tr:first-child .rank{color:#FFB35C;text-shadow:0 0 12px rgba(242,140,60,.45)}
+@media (max-width: 767px){
+ .exp-game{grid-template-columns:84px minmax(0,1fr);gap:var(--space-4)}
+ .exp-meta{grid-column:2;align-items:flex-start;text-align:left;flex-direction:row;flex-wrap:wrap}
+ .exp-time{font-size:22px}
+ .exp-team{grid-template-columns:minmax(0,1fr) 48px}
+ .exp-team .bulb{font-size:24px}
+ .exp-sample{margin-left:0}
+ .exp-table .tsf-table td{padding:10px 8px;font-size:15px}
+}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.exp-team .bulb{justify-self:end}
+.roster-head .tsf-tag{white-space:nowrap;flex-shrink:0}
+@media (max-width: 767px){
+ .exp-bar .exp-div{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;border-radius:var(--radius-pill)}
+ .exp-bar .exp-div::-webkit-scrollbar{display:none}
+ .exp-bar .exp-div .ptab{flex:0 0 auto;padding:0 16px}
+}

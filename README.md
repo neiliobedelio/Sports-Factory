@@ -21,7 +21,11 @@ python3 -m http.server 8000
 | `club-basketball.html` | Club Basketball: Tucson Basketball Factory and PEAK pathways, tryouts, monthly fees (was `/general-9-2`) |
 | `basketball-training-academy.html` | Training Academy schedule, drop-in registration, liability waiver, camps (was `/general-9-3`) |
 | `css/nav.css`, `js/nav.js` | Programs dropdown in the nav (hover or click on desktop, arrow keys and Escape) and the menu sheet for tablets and phones |
-| `css/program.css`, `js/program.js` | Shared program-page layout, Exposure Events loader, scoreboard roll |
+| `css/program.css`, `js/program.js` | Shared program-page layout; draws the Exposure schedule and standings, rosters, scoreboard roll |
+| `netlify/functions/exposure.mjs` | Server function that holds the Exposure API keys, signs requests and returns schedule and standings as JSON at `/api/exposure` |
+| `netlify.toml` | Netlify settings and the redirects from the old Wix addresses |
+| `data/rosters-fall-2026.json` | Team rosters, first names only (a last initial only where two players on a team share a first name) |
+| `data/sample-exposure/` | Sample games and standings in the function's format, for previews before the API keys are set |
 | `css/bundle.css` | Design system component classes (`tsf-*`), copied from the design system |
 | `css/site.css` | Night theme tokens as CSS variables, the scoreboard bulb style, page layout and breakpoints |
 | `js/main.js` | Hero slideshow and Oro Valley panel, program tabs and league badges, review carousel, countdown, scoreboard roll, coach bio panel |
@@ -42,11 +46,24 @@ python3 -m http.server 8000
 
 The Programs menu lists the pages in the same order as the current site's menu. To add a program, add its `prog-link` to the dropdown and the menu sheet in `index.html`, then rebuild the program pages so their nav matches.
 
-Every program page uses the same section order: hero (photo, league badge, title, Register), At a glance scoreboard, About (with the season flyer), Schedule and Standings (Exposure Events widgets on a light card), Teams, Register band, More programs, then the shared footer. Club and Training Academy swap Schedule/Standings/Teams for their own sections (pathways, tryouts, fees; weekly schedule, registration and waiver, camps).
+Every program page uses the same section order: hero (photo, league badge, title, Register), At a glance scoreboard, About (with the season flyer), Schedule and Standings (from Exposure Events, drawn in our own style), Teams and rosters, Register band, More programs, then the shared footer. Club and Training Academy swap Schedule/Standings/Teams for their own sections (pathways, tryouts, fees; weekly schedule, registration and waiver, camps).
 
-Exposure event IDs: basketball development league 279900, girls league 279956, volleyball 279980. Update them each season.
+Exposure event IDs: basketball development league 279900, girls league 279956, volleyball 279980.
 
-Redirects to set up at launch: `/basketball-development-league` → `/basketball-development-league.html`, `/general-9-1` → `/girls-basketball-development-league.html`, `/copy-of-after-school-clinics` → `/volleyball-development-league.html`, `/general-9-2` → `/club-basketball.html`, `/general-9-3` → `/basketball-training-academy.html`.
+## Hosting and Exposure Events
+
+The site deploys to Netlify straight from this repo (no build step). The schedule and standings come from Exposure's API through `netlify/functions/exposure.mjs`, so the API keys never reach the browser.
+
+1. In Netlify: Add new site > Import from GitHub > this repo. Settings come from `netlify.toml`.
+2. In Exposure, the event director account opens the dashboard's API section (`/directors#api`) and copies the API Key and Secret Key.
+3. In Netlify: Site configuration > Environment variables, add `EXPOSURE_API_KEY` and `EXPOSURE_SECRET_KEY`. If volleyball uses a different Exposure login, also add `EXPOSURE_API_KEY_VOLLEYBALL` and `EXPOSURE_SECRET_KEY_VOLLEYBALL`. Redeploy.
+4. Open a league page and check the schedule. If it fails, the page shows a link to Exposure instead, and the function log in Netlify says why.
+
+Responses are cached for 5 minutes, so a new score shows up within about 5 minutes.
+
+Each new season: update the event IDs in `EVENTS` at the top of the function and on each league page (`data-event` attributes), and replace `data/rosters-fall-2026.json` with the new rosters.
+
+Previews: on `localhost`, or with `?demo` added to a page address, the pages fall back to the sample data and show a "Sample data" tag. The live site never shows sample data.
 
 ## Themes
 
@@ -58,9 +75,9 @@ Redirects to set up at launch: `/basketball-development-league` → `/basketball
 
 - Club "Buy now" buttons still go to the Wix pricing-plan checkout on sportsfactory.info; replace with the new payment links before the Wix site goes away
 - Training Academy registration and waiver form: build it in Jotform (player first and last name, birthday, parent or guardian name, email, phone, address, signature) and embed it in the `data-form-slot="training-academy"` panel
-- Player rosters are not copied onto the pages (children's names); the teams link out to Exposure Events. Add them back only if the club wants names published
 - Camp flyer slot on the Training Academy page (the last flyer was for March 2026)
-- Check the Exposure widgets render on the live host (they could not be loaded from the build environment)
+- Exposure API keys from the club's director account, and a first test of the live schedule and standings (the build environment could not reach Exposure)
+- Move hosting to Netlify (GitHub Pages can't run the Exposure function)
 - Swap the stock slideshow photos for real Factory photos (the design system says no stock photography)
 - Larger exports of the program flyers (current files are 193 to 377px wide and look soft on sharp screens)
 - Training Academy has no flyer yet, so its tab shows a photo

@@ -1,0 +1,189 @@
+{
+ "columns": [
+  {
+   "name": "Wins",
+   "abbr": "W"
+  },
+  {
+   "name": "Losses",
+   "abbr": "L"
+  },
+  {
+   "name": "Points Differential",
+   "abbr": "PD"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Pre-K to K",
+   "tables": [
+    {
+     "name": "",
+     "rows": [
+      {
+       "place": "1st",
+       "name": "Grizzlies",
+       "values": [
+        "4",
+        "2",
+        "+35"
+       ]
+      },
+      {
+       "place": "2nd",
+       "name": "Hornets",
+       "values": [
+        "2",
+        "4",
+        "-35"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "1st to 3rd grade",
+   "tables": [
+    {
+     "name": "",
+     "rows": [
+      {
+       "place": "1st",
+       "name": "Jazz",
+       "values": [
+        "5",
+        "1",
+        "+14"
+       ]
+      },
+      {
+       "place": "2nd",
+       "name": "Magic",
+       "values": [
+        "4",
+        "2",
+        "+18"
+       ]
+      },
+      {
+       "place": "3rd",
+       "name": "Nets",
+       "values": [
+        "2",
+        "4",
+        "-10"
+       ]
+      },
+      {
+       "place": "4th",
+       "name": "Pacers",
+       "values": [
+        "1",
+        "5",
+        "-22"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "4th to 6th grade",
+   "tables": [
+    {
+     "name": "",
+     "rows": [
+      {
+       "place": "1st",
+       "name": "Bucks",
+       "values": [
+        "5",
+        "1",
+        "+12"
+       ]
+      },
+      {
+       "place": "2nd",
+       "name": "Trail Blazers",
+       "values": [
+        "3",
+        "3",
+        "-2"
+       ]
+      },
+      {
+       "place": "3rd",
+       "name": "76ers",
+       "values": [
+        "2",
+        "4",
+        "+4"
+       ]
+      },
+      {
+       "place": "4th",
+       "name": "Heat",
+       "values": [
+        "2",
+        "4",
+        "-14"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Middle and high school",
+   "tables": [
+    {
+     "name": "",
+     "rows": [
+      {
+       "place": "1st",
+       "name": "Warriors",
+       "values": [
+        "6",
+        "0",
+        "+42"
+       ]
+      },
+      {
+       "place": "2nd",
+       "name": "Nuggets",
+       "values": [
+        "3",
+        "3",
+        "+2"
+       ]
+      },
+      {
+       "place": "3rd",
+       "name": "Suns",
+       "values": [
+        "2",
+        "4",
+        "-18"
+       ]
+      },
+      {
+       "place": "4th",
+       "name": "Knicks",
+       "values": [
+        "1",
+        "5",
+        "-26"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "event": 279900,
+ "sport": "basketball",
+ "updated": "2026-12-13T22:00:00Z",
+ "exposureUrl": "https://basketball.exposureevents.com/279900",
+ "sample": true
+}

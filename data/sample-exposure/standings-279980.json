@@ -1,0 +1,69 @@
+{
+ "columns": [
+  {
+   "name": "Wins",
+   "abbr": "W"
+  },
+  {
+   "name": "Losses",
+   "abbr": "L"
+  },
+  {
+   "name": "Set Differential",
+   "abbr": "SD"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Girls 3rd to 8th grade",
+   "tables": [
+    {
+     "name": "",
+     "rows": [
+      {
+       "place": "1st",
+       "name": "Vibe",
+       "values": [
+        "5",
+        "1",
+        "+6"
+       ]
+      },
+      {
+       "place": "2nd",
+       "name": "Rumble",
+       "values": [
+        "4",
+        "2",
+        "+3"
+       ]
+      },
+      {
+       "place": "3rd",
+       "name": "Pulse",
+       "values": [
+        "2",
+        "4",
+        "-2"
+       ]
+      },
+      {
+       "place": "4th",
+       "name": "Flight",
+       "values": [
+        "1",
+        "5",
+        "-7"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "event": 279980,
+ "sport": "volleyball",
+ "updated": "2026-12-13T22:00:00Z",
+ "exposureUrl": "https://volleyball.exposureevents.com/279980",
+ "sample": true
+}

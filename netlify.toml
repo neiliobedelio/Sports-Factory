@@ -1,0 +1,26 @@
+# Netlify: static site from the repo root, plus the Exposure Events function.
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Old Wix addresses -> new pages
+[[redirects]]
+  from = "/general-9-1"
+  to = "/girls-basketball-development-league.html"
+  status = 301
+[[redirects]]
+  from = "/copy-of-after-school-clinics"
+  to = "/volleyball-development-league.html"
+  status = 301
+[[redirects]]
+  from = "/general-9-2"
+  to = "/club-basketball.html"
+  status = 301
+[[redirects]]
+  from = "/general-9-3"
+  to = "/basketball-training-academy.html"
+  status = 301
+[[redirects]]
+  from = "/basketball-development-league"
+  to = "/basketball-development-league.html"
+  status = 301

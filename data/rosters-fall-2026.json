@@ -1,0 +1,259 @@
+{
+ "basketball-development-league": [
+  {
+   "division": "Pre-K to K",
+   "teams": [
+    {
+     "name": "Grizzlies",
+     "players": [
+      "Zion",
+      "Zen",
+      "Zayden",
+      "Sommer",
+      "Deklan",
+      "Aevyn"
+     ]
+    },
+    {
+     "name": "Hornets",
+     "players": [
+      "Xavier",
+      "Sienna",
+      "Phillip",
+      "Natalia",
+      "Freddy",
+      "Emani"
+     ]
+    }
+   ]
+  },
+  {
+   "division": "1st to 3rd grade",
+   "teams": [
+    {
+     "name": "Jazz",
+     "players": [
+      "Maddox",
+      "Ted",
+      "King",
+      "Lincoln",
+      "Sienna",
+      "Julian"
+     ]
+    },
+    {
+     "name": "Nets",
+     "players": [
+      "Zahra",
+      "Roan",
+      "Odin",
+      "MJ",
+      "Legend",
+      "Callum"
+     ]
+    },
+    {
+     "name": "Magic",
+     "players": [
+      "Raymon",
+      "Oscar",
+      "Nathan",
+      "Khalid",
+      "Josiah",
+      "Jonathan",
+      "Grayson"
+     ]
+    },
+    {
+     "name": "Pacers",
+     "players": [
+      "Zoe",
+      "Wyatt",
+      "Micah",
+      "Kayleigh",
+      "Greyson",
+      "Emmanuel",
+      "Dax"
+     ]
+    }
+   ]
+  },
+  {
+   "division": "4th to 6th grade",
+   "teams": [
+    {
+     "name": "Bucks",
+     "players": [
+      "Royal",
+      "Micah S.",
+      "Micah P.",
+      "Ben",
+      "Alex",
+      "AJ"
+     ]
+    },
+    {
+     "name": "Heat",
+     "players": [
+      "Preston",
+      "Nolan",
+      "Jackson",
+      "Ian",
+      "Eli",
+      "Coen"
+     ]
+    },
+    {
+     "name": "Trail Blazers",
+     "players": [
+      "Tyler",
+      "Remi",
+      "Luis",
+      "Carlos",
+      "Cardy",
+      "Austin"
+     ]
+    },
+    {
+     "name": "76ers",
+     "players": [
+      "Josiah",
+      "Josephine",
+      "Eugenio",
+      "Colton",
+      "Ayden"
+     ]
+    }
+   ]
+  },
+  {
+   "division": "Middle and high school",
+   "teams": [
+    {
+     "name": "Warriors",
+     "players": [
+      "Tyler",
+      "Tav",
+      "Miguel",
+      "Kaden",
+      "Conner",
+      "Alex"
+     ]
+    },
+    {
+     "name": "Nuggets",
+     "players": [
+      "Sameer",
+      "Salvador",
+      "Mel",
+      "Jacob",
+      "Jackson",
+      "Daniel"
+     ]
+    },
+    {
+     "name": "Suns",
+     "players": [
+      "Xander",
+      "Jasir",
+      "Jackson",
+      "Hudson",
+      "Elijah",
+      "Andrew"
+     ]
+    },
+    {
+     "name": "Knicks",
+     "players": [
+      "Tate",
+      "Sylas",
+      "Nico",
+      "Mark",
+      "Leland",
+      "Grayson"
+     ]
+    }
+   ]
+  }
+ ],
+ "girls-basketball-development-league": [
+  {
+   "division": "",
+   "teams": [
+    {
+     "name": "Sirens",
+     "players": [
+      "Saoirse",
+      "Sami",
+      "Myra",
+      "Kylie",
+      "Autumn",
+      "Arizona"
+     ]
+    },
+    {
+     "name": "Fire",
+     "players": [
+      "Stella",
+      "Sophia R.",
+      "Sophia W.",
+      "Malulani",
+      "Kenzie",
+      "Jayden"
+     ]
+    }
+   ]
+  }
+ ],
+ "volleyball-development-league": [
+  {
+   "division": "",
+   "teams": [
+    {
+     "name": "Flight",
+     "players": [
+      "Adrienne",
+      "Evelynn",
+      "Josephine",
+      "Tiffany",
+      "Yiyi",
+      "Zahra"
+     ]
+    },
+    {
+     "name": "Rumble",
+     "players": [
+      "Evi",
+      "Genisis",
+      "Harlow",
+      "Maddy",
+      "Malulani",
+      "Charlie"
+     ]
+    },
+    {
+     "name": "Pulse",
+     "players": [
+      "Ava",
+      "Emily",
+      "Lilly",
+      "Phoebe",
+      "Isabella",
+      "Nora"
+     ]
+    },
+    {
+     "name": "Vibe",
+     "players": [
+      "Adalynn",
+      "Cooper",
+      "Karson",
+      "Olivia",
+      "Taylin",
+      "Kyrie"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -39,8 +39,8 @@ Put the court in Location (`Court 1, Tanque Verde Lutheran Church`) and leave th
 
 ## Exposure Events (stats and standings)
 
-- **Now: Exposure widgets.** Exposure provides copy-and-paste widgets for schedule, scoreboard, brackets, divisions, standings, games and teams, with CSS styling. Before building, check what the embed code produces. If it renders into our page, our tokens and dark mode apply directly. If it is an iframe, use Exposure's styling options with the Day colours and lock that page to Day.
-- **Later: the Exposure API** (events, divisions, teams, standings, games). Requests are signed with an API key, so the key stays on a small server-side function (Netlify, Vercel or Cloudflare), never in the page's JavaScript. That function returns plain JSON, and we render `StandingsTable` and scores in both themes.
+- **In use (Dec 13, 2026): the Exposure API** through `netlify/functions/exposure.mjs`. Requests are signed (HMAC-SHA256 of `KEY&VERB&TIMESTAMP&URI` in upper case, Base64, sent as `Authentication: {key}.{signature}` with a `Timestamp` header), so the keys stay on the server. The function returns trimmed JSON (`games` or `columns` + `groups`), cached 5 minutes at the CDN, and `js/program.js` draws scoreboard rows and standings tables in the site's own style.
+- **Fallback:** if the function fails, the page says so and links to the event on Exposure. Exposure's copy-and-paste widgets are no longer used.
 - Standings show the sport tag in the tray header, rank in condensed Anybody or bulbs, and "Open full standings on Exposure" under the tray.
 
 ## Jotform (forms)
