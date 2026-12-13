@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports Factory | Youth basketball and volleyball in Tucson</title>
+<meta name="description" content="Tucson Basketball Factory and Tucson Volleyball Factory. Youth leagues, club teams, training and clinics. Evaluations Saturday, January 16, 2027.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Atkinson+Hyperlegible+Next:wght@200..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&amp;display=swap">
+<link rel="stylesheet" href="css/bundle.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="sb-on" style="min-height: 100vh; background: var(--ground); color: var(--text); font-family: var(--font-text)">
+
+<!-- Nav island: always visible -->
+<div class="wrap" style="position: sticky; top: 16px; z-index: 10; display: flex; justify-content: center; padding: 16px var(--space-8) 0; box-sizing: border-box">
+  <header class="tsf-island">
+    <a class="tsf-wordmark" href="#top">Sports Factory</a>
+    <nav aria-label="Main"><a href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#foundation">Foundation</a></nav>
+    <div class="tsf-row-flex" style="flex-wrap: nowrap">
+      <a class="tsf-btn tsf-btn-secondary nav-sched" href="#evaluations">See schedule</a>
+      <a class="tsf-btn tsf-btn-primary" href="#evaluations">Register <span class="tsf-btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a>
+      <button class="menu-btn" aria-label="Open menu" style="place-items: center; width: 48px; height: 48px; border: 1px solid var(--control-border); border-radius: var(--radius-pill); background: transparent; color: var(--text); cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </header>
+</div>
+
+<!-- Hero: Lights On + Letterbox + The Stretch -->
+<section id="top" class="wrap" style="max-width: 1424px; margin: 0 auto; padding: var(--space-6) var(--space-8) 0; box-sizing: border-box">
+  <div class="frame" style="position: relative; height: clamp(420px, 50vw, 720px); border-radius: var(--radius-tray); background: var(--surface-raised); overflow: hidden">
+    <div class="lit" style="position: absolute; inset: 0">
+      <img style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; min-width: 0; object-fit: cover; object-position: 50% 33.5404%" src="images/hero.webp" alt="" fetchpriority="high">
+    </div>
+    <svg viewBox="0 0 1360 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none" fill="none" stroke="#A3BDB5" stroke-opacity="0.3" stroke-width="2">
+      <rect x="560" y="-10" width="240" height="300" rx="28"></rect>
+      <circle cx="680" cy="290" r="90"></circle>
+      <path d="M260 -10 A420 420 0 0 0 1100 -10"></path>
+      <path d="M0 719H1360"></path>
+      <circle cx="680" cy="720" r="120"></circle>
+    </svg>
+    <div class="lights" aria-hidden="true" style="position: absolute; top: 11%; left: 0; right: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 14px 32px; pointer-events: none"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div style="padding: var(--space-12) var(--space-6) 0; display: flex; flex-direction: column; gap: var(--space-6)">
+    <h1 class="tsf-d tsf-d-xl tsf-stretch" style="font-size: clamp(60px, 7.2vw, 104px)">Every athlete,<br>every game.</h1>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-6)">
+      <p style="margin: 0; font-size: 19px; line-height: 1.5; color: var(--text-muted); max-width: 40ch">Youth basketball and volleyball in Tucson. Evaluations start January 16.</p>
+      <div class="tsf-row-flex">
+        <a class="tsf-btn btn-bulb" href="#evaluations"><span class="bulb lit-p">Register</span><span class="tsf-btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a>
+        <a class="tsf-btn tsf-btn-secondary" href="#evaluations" style="height: 60px">See schedule</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scoreboard strip -->
+<section class="wrap" style="max-width: 1424px; margin: 0 auto; padding: var(--space-16) var(--space-8) 0; box-sizing: border-box" aria-label="Countdown to evaluations">
+  <div class="tsf-tray">
+    <div class="board cols" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); align-items: center; padding: var(--space-8) var(--space-12)">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4)">
+        <div class="bulb lit-a" style="font-size: 96px" id="countdown" aria-label="Days to tip-off"><span class="off" aria-hidden="true">88</span><span aria-hidden="true">34</span></div>
+        <span class="plaque">Days to tip-off</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center">
+        <div class="bulb lit-w" style="font-size: 64px"><span class="off" aria-hidden="true">888 88</span>Jan 16</div>
+        <div style="font-size: 15px; font-weight: 700; color: #A3BDB5">Evaluations, Tanque Verde Lutheran Church</div>
+        <div class="tsf-row-flex" style="justify-content: center; margin-top: var(--space-2)">
+          <span class="tsf-tag tsf-tag-hoops">Basketball 9 AM</span>
+          <span class="tsf-tag tsf-tag-volley">Volleyball 3 PM</span>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: center">
+        <a class="tsf-btn btn-bulb w" href="#evaluations"><span class="bulb lit-w">See schedule</span><span class="tsf-btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Programs: sport switch -->
+<section id="programs" class="wrap chapter" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) 0; box-sizing: border-box">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-6); padding: 0 var(--space-6) var(--space-12)">
+    <div style="display: flex; flex-direction: column; gap: var(--space-4); max-width: 720px">
+      <h2 class="tsf-d tsf-d-md">Two sports. One Factory.</h2>
+      <p style="margin: 0; font-size: 19px; line-height: 1.5; color: var(--text-muted)">Bringing out the maximum potential of every athlete, from a first league season to club competition.</p>
+    </div>
+    <div class="tsf-switch" data-sport="hoops" role="group" aria-label="Sport">
+      <span class="tsf-switch-pill" aria-hidden="true"></span>
+      <button type="button" aria-pressed="true" data-s="hoops">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"></path></svg>Basketball</button>
+      <button type="button" aria-pressed="false" data-s="volley">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l7.8 4.5M12 12l-7.8 4.5M7 4.6c2.6 2.4 4 5.2 5 7.4M20.6 9.2c-3.3-.6-6.3.3-8.6 2.8M8.3 20.2c.4-3.4 1.6-6 3.7-8.2"></path></svg>Volleyball</button>
+    </div>
+  </div>
+
+  <div data-panel="hoops">
+  <div class="tsf-tray">
+    <div class="cols" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+      <img style="width: 100%; min-height: 520px; height: 630px; border-radius: var(--radius-core); display: block; min-width: 0; object-fit: cover" src="images/basketball.webp" alt="Girls development league player bringing the ball up the court" loading="lazy">
+      <div class="tsf-core" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4)">
+        <span class="tsf-tag tsf-tag-solid tsf-tag-hoops" style="align-self: flex-start">Basketball</span>
+        <h3 class="tsf-headline" style="font-size: 30px">Tucson Basketball Factory</h3>
+        <p style="margin: 0; color: var(--text-muted)">At Tucson Basketball Factory, we go beyond the game. Strong fundamentals, real confidence and a love for the game, in a positive, encouraging environment.</p>
+        <div style="margin-top: var(--space-2)">
+          <a class="prog" href="#evaluations"><div><div style="font-weight: 700; font-size: 17px">Development league</div><div style="font-size: 14px; color: var(--text-muted)">Coed, Pre-K to high school</div></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+          <a class="prog" href="#evaluations"><div><div style="font-weight: 700; font-size: 17px">Girls development league</div><div style="font-size: 14px; color: var(--text-muted)">Girls-only teams, same development focus</div></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+          <a class="prog" href="#contact"><div><div style="font-weight: 700; font-size: 17px">Club basketball</div><div style="font-size: 14px; color: var(--text-muted)">Coed and girls teams for higher-level competition</div></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+          <a class="prog" href="#contact"><div><div style="font-weight: 700; font-size: 17px">Training academy</div><div style="font-size: 14px; color: var(--text-muted)">Structured skill training outside league play</div></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+          <a class="prog" href="#contact"><div><div style="font-weight: 700; font-size: 17px">After school clinics</div><div style="font-size: 14px; color: var(--text-muted)">Skill reps and game concepts, relaxed setting</div></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div data-panel="volley" hidden>
+  <div class="tsf-tray">
+    <div class="cols" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+      <div data-picture-slot="" style="width: 100%; min-height: 520px; height: 100%; border-radius: var(--radius-core); background: var(--surface); color: var(--text-muted); font-size: 14px; display: flex; align-items: center; justify-content: center">Volleyball match photo</div>
+      <div class="tsf-core" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4)">
+        <span class="tsf-tag tsf-tag-solid tsf-tag-volley" style="align-self: flex-start">Volleyball</span>
+        <h3 class="tsf-headline" style="font-size: 30px">Tucson Volleyball Factory</h3>
+        <p style="margin: 0; color: var(--text-muted)">The same commitment to quality coaching, skill development and positive culture, brought to the volleyball community. Fundamentals, technique and confidence come first.</p>
+        <div style="margin-top: var(--space-2)">
+          <a class="prog" href="#evaluations"><div><div style="font-weight: 700; font-size: 17px">Volleyball development league</div><div style="font-size: 14px; color: var(--text-muted)">Evaluations Saturday, January 16 at 3 PM</div></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+        </div>
+        <a class="tsf-btn tsf-btn-secondary" href="#evaluations" style="align-self: flex-start; margin-top: auto">See schedule</a>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- Evaluations: big-date chapter with The Stretch -->
+<section id="evaluations" class="wrap chapter" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) 0; box-sizing: border-box">
+  <div class="cols" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-8); align-items: start; padding: 0 var(--space-6)">
+    <div style="grid-column: span 5; display: flex; flex-direction: column; gap: var(--space-6)">
+      <h2 class="bulb lit-w" style="margin: 0; font-size: clamp(72px, 8vw, 112px)"><span class="off" aria-hidden="true">888 88</span>Jan 16</h2>
+      <p style="margin: 0; font-size: 19px; line-height: 1.5">Tip-off is January 16. Every player is evaluated first, so teams stay small and balanced with real playing time.</p>
+      <div style="display: flex; gap: var(--space-3); align-items: flex-start">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px; color: var(--brand)"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+        <div><div style="font-weight: 700; font-size: 17px">Tanque Verde Lutheran Church</div><div style="font-size: 14px; color: var(--text-muted)">8625 E. Tanque Verde Rd., Tucson, AZ 85749</div></div>
+      </div>
+      <div class="tsf-row-flex">
+        <a class="tsf-btn btn-bulb" href="#register"><span class="bulb lit-p">Register</span><span class="tsf-btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a>
+        <a class="tsf-btn tsf-btn-secondary" href="https://maps.google.com/?q=8625+E+Tanque+Verde+Rd+Tucson+AZ+85749" style="height: 60px">Get directions</a>
+      </div>
+    </div>
+    <section class="tsf-tray" style="grid-column: span 7" aria-label="Evaluation times">
+      <div class="tsf-core">
+        <div class="tsf-row-flex" style="justify-content: space-between; margin-bottom: var(--space-2)">
+          <h3 class="tsf-headline">Saturday, January 16, 2027</h3>
+        </div>
+        <div class="tsf-sched">
+          <div class="tsf-game"><div class="tsf-game-time" style="font-size: 32px"><span class="bulb lit-w"><span class="off" aria-hidden="true">88:88</span> 9:00</span><small>AM</small></div><div class="tsf-game-teams"><b>Pre-K and kindergarten</b><span class="tsf-game-meta">Coed development league</span></div><span class="tsf-tag tsf-tag-hoops">Basketball</span></div>
+          <div class="tsf-game"><div class="tsf-game-time" style="font-size: 32px"><span class="bulb lit-w"><span class="off" aria-hidden="true">88:88</span>10:00</span><small>AM</small></div><div class="tsf-game-teams"><b>Grades 1 to 3</b><span class="tsf-game-meta">Coed development league</span></div><span class="tsf-tag tsf-tag-hoops">Basketball</span></div>
+          <div class="tsf-game"><div class="tsf-game-time" style="font-size: 32px"><span class="bulb lit-w"><span class="off" aria-hidden="true">88:88</span>11:00</span><small>AM</small></div><div class="tsf-game-teams"><b>Grades 4 to 6</b><span class="tsf-game-meta">Coed development league</span></div><span class="tsf-tag tsf-tag-hoops">Basketball</span></div>
+          <div class="tsf-game"><div class="tsf-game-time" style="font-size: 32px"><span class="bulb lit-w"><span class="off" aria-hidden="true">88:88</span>12:00</span><small>PM</small></div><div class="tsf-game-teams"><b>Grade 7 to high school</b><span class="tsf-game-meta">Coed development league</span></div><span class="tsf-tag tsf-tag-hoops">Basketball</span></div>
+          <div class="tsf-game"><div class="tsf-game-time" style="font-size: 32px"><span class="bulb lit-w"><span class="off" aria-hidden="true">88:88</span> 1:00</span><small>PM</small></div><div class="tsf-game-teams"><b>Girls league</b><span class="tsf-game-meta">Girls development league</span></div><span class="tsf-tag tsf-tag-hoops">Basketball</span></div>
+          <div class="tsf-game"><div class="tsf-game-time" style="font-size: 32px"><span class="bulb lit-w"><span class="off" aria-hidden="true">88:88</span> 3:00</span><small>PM</small></div><div class="tsf-game-teams"><b>Volleyball league</b><span class="tsf-game-meta">Volleyball development league</span></div><span class="tsf-tag tsf-tag-volley">Volleyball</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- Coaches: horizontal snap -->
+<section id="coaches" class="chapter" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) 0 0; box-sizing: border-box">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-6); padding: 0 calc(var(--space-8) + var(--space-6)) var(--space-12)">
+    <h2 class="tsf-d tsf-d-md">Coaches who know your name.</h2>
+    <a class="tsf-btn tsf-btn-secondary" href="#coaches">Meet the coaches</a>
+  </div>
+  <div class="snap wrap" style="display: flex; gap: var(--space-4); overflow-x: auto; padding: 0 var(--space-8) var(--space-4); box-sizing: border-box">
+    <article class="tsf-tray" style="flex: 0 0 300px">
+      <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 5; border-radius: var(--radius-core); background: var(--surface); color: var(--text-muted); font-size: 14px; display: flex; align-items: center; justify-content: center">Coach portrait</div>
+      <div style="padding: var(--space-4) var(--space-4) var(--space-3)"><div style="font-weight: 700; font-size: 21px">[Coach name]</div><div style="font-size: 14px; color: var(--text-muted)">[Program and role]</div></div>
+    </article>
+    <article class="tsf-tray" style="flex: 0 0 300px">
+      <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 5; border-radius: var(--radius-core); background: var(--surface); color: var(--text-muted); font-size: 14px; display: flex; align-items: center; justify-content: center">Coach portrait</div>
+      <div style="padding: var(--space-4) var(--space-4) var(--space-3)"><div style="font-weight: 700; font-size: 21px">[Coach name]</div><div style="font-size: 14px; color: var(--text-muted)">[Program and role]</div></div>
+    </article>
+    <article class="tsf-tray" style="flex: 0 0 300px">
+      <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 5; border-radius: var(--radius-core); background: var(--surface); color: var(--text-muted); font-size: 14px; display: flex; align-items: center; justify-content: center">Coach portrait</div>
+      <div style="padding: var(--space-4) var(--space-4) var(--space-3)"><div style="font-weight: 700; font-size: 21px">[Coach name]</div><div style="font-size: 14px; color: var(--text-muted)">[Program and role]</div></div>
+    </article>
+    <article class="tsf-tray" style="flex: 0 0 300px">
+      <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 5; border-radius: var(--radius-core); background: var(--surface); color: var(--text-muted); font-size: 14px; display: flex; align-items: center; justify-content: center">Coach portrait</div>
+      <div style="padding: var(--space-4) var(--space-4) var(--space-3)"><div style="font-weight: 700; font-size: 21px">[Coach name]</div><div style="font-size: 14px; color: var(--text-muted)">[Program and role]</div></div>
+    </article>
+    <article class="tsf-tray" style="flex: 0 0 300px">
+      <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 5; border-radius: var(--radius-core); background: var(--surface); color: var(--text-muted); font-size: 14px; display: flex; align-items: center; justify-content: center">Coach portrait</div>
+      <div style="padding: var(--space-4) var(--space-4) var(--space-3)"><div style="font-weight: 700; font-size: 21px">[Coach name]</div><div style="font-size: 14px; color: var(--text-muted)">[Program and role]</div></div>
+    </article>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact" class="wrap chapter" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) var(--space-12); box-sizing: border-box">
+  <h2 class="tsf-d tsf-d-lg" style="padding: 0 var(--space-6) var(--space-12)">We go beyond the game.</h2>
+  <div class="tsf-tray">
+    <div class="tsf-core cols" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); padding: var(--space-8)">
+      <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+        <div style="font-weight: 700; font-size: 15px; color: var(--text-muted)">Location</div>
+        <div style="font-weight: 700; font-size: 17px">Tanque Verde Lutheran Church</div>
+        <div style="font-size: 17px">8625 E. Tanque Verde Rd.<br>Tucson, AZ 85749</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+        <div style="font-weight: 700; font-size: 15px; color: var(--text-muted)">Contact</div>
+        <a href="mailto:YaBasketballTraining@gmail.com" style="font-size: 17px; font-weight: 700; overflow-wrap: anywhere">YaBasketballTraining@gmail.com</a>
+        <a href="tel:5203470709" style="font-size: 17px; font-weight: 700">520-347-0709</a>
+        <a class="tsf-btn tsf-btn-secondary" href="#contact" style="align-self: flex-start; margin-top: var(--space-2)">Contact us</a>
+      </div>
+      <div id="foundation" style="display: flex; flex-direction: column; gap: var(--space-2)">
+        <div style="font-weight: 700; font-size: 15px; color: var(--text-muted)">Foundation</div>
+        <a href="#foundation" style="font-size: 17px; font-weight: 700">TBF Foundation</a>
+        <div data-picture-slot="contain" style="width: 140px; height: 64px; margin-top: var(--space-4); border-radius: var(--radius-field); background: var(--surface-raised); color: var(--text-muted); font-size: 14px; display: flex; align-items: center; justify-content: center">Under Armour mark</div>
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding: var(--space-8) var(--space-6) 0; font-size: 14px; color: var(--text-muted)">
+    <span class="tsf-wordmark">Sports Factory</span>
+    <span>Tucson Basketball Factory and Tucson Volleyball Factory</span>
+  </div>
+</footer>
+
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
