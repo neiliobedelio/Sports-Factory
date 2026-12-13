@@ -17,8 +17,8 @@ python3 -m http.server 8000
 | `index.html` | The homepage |
 | `css/bundle.css` | Design system component classes (`tsf-*`), copied from the design system |
 | `css/site.css` | Night theme tokens as CSS variables, the scoreboard bulb style, page layout and breakpoints |
-| `js/main.js` | Basketball / Volleyball switch and the countdown to evaluations |
-| `images/` | Hero and program photos |
+| `js/main.js` | Basketball / Volleyball switch, countdown to evaluations, and the coach bio panel |
+| `images/` | Hero, program and coach photos, and the night-colour logo |
 | `design/tokens.json` | Design system tokens (colour, type, spacing, radius, motion) |
 
 ## Design notes
@@ -29,8 +29,9 @@ python3 -m http.server 8000
 
 ## Still to do
 
-- Real coach names, roles and portraits (placeholders in the Coaches section)
+- Photos for Coach David and Coach Jennie (placeholders); bios come from the current site's coaches page
 - Volleyball photo and the Under Armour mark (placeholder boxes)
+- Confirm the logo treatment (recoloured for dark backgrounds, tagline line removed) with the client
 - Register links point to `#register`; connect them to the Jotform registration form
 - Schedule and standings provider embeds
 - Confirm the January 16, 2027 evaluation date and times with the client
