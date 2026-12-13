@@ -42,7 +42,7 @@ python3 -m http.server 8000
 - Volleyball photo and the Under Armour mark (placeholder boxes)
 - Confirm the logo treatment (recoloured for dark backgrounds, tagline line removed) with the client
 - Register links point to `#register`; connect them to the Jotform registration form and paste `integrations/jotform-custom.css` into the form
-- Schedule: Google Calendar (one public calendar per sport, plus evaluations). Render rows via the Calendar API with a domain-restricted key; add "Add to my calendar"
+- Schedule: Google Calendar, managed by Coach Nikki (one public calendar per sport, plus evaluations; titles follow `[Division] Team vs Opponent`, see docs/integrations.md). Render rows via the Calendar API with a domain-restricted key; add "Add to my calendar"
 - Stats and standings: Exposure Events. Check whether its widget renders in-page or in an iframe; the API needs signed requests, so it goes through a small server-side function, never page JavaScript
 - Confirm the January 16, 2027 evaluation date and times with the client
 - Confirm photo rights; use Factory athletes with signed media releases before launch

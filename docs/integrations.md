@@ -20,9 +20,20 @@ Utility pages follow the visitor's device (see Two themes). Each platform handle
 
 ## Google Calendar (schedule)
 
-Keep one public calendar per sport (Basketball, Volleyball), plus one for evaluations and clinics, so the sport switch maps to calendars.
+Coach Nikki owns and manages the calendars. Keep one public calendar per sport (Basketball, Volleyball), plus one for evaluations and clinics, so the sport switch maps to calendars and titles never need the sport.
 
-1. **Preferred: render our own rows.** Fetch events from the Google Calendar API (`events.list` on the public calendar ID) with an API key restricted to the site's domain and to the Calendar API. Map each event to a `ScheduleRow`: start time in `score`/bulb style, title as the matchup, location as the court. Put the sport and division in the event title or description in a fixed pattern (for example `[Girls 14U] Factory Monsoon vs Rincon Ridge`) so the site can tag rows.
+**Event title pattern** (agreed with the coaches). The site reads the part in square brackets as the division and tags the row with it:
+
+| Event | Title | Example |
+| --- | --- | --- |
+| Game | `[Division] Team vs Opponent` | `[Girls 14U] Factory Monsoon vs Rincon Ridge` |
+| Practice | `[Division] Practice` | `[Coed 12U] Practice` |
+| Clinic | `[Grades] Clinic name` | `[Grades 4 to 6] After school clinic` |
+| Evaluation | `[Grades] Evaluations` | `[Grades 1 to 3] Coed evaluations` |
+
+Put the court in Location (`Court 1, Tanque Verde Lutheran Church`) and leave the description for notes to parents. A title without brackets still shows, untagged, so a typo never hides a game.
+
+1. **Preferred: render our own rows.** Fetch events from the Google Calendar API (`events.list` on the public calendar ID) with an API key restricted to the site's domain and to the Calendar API. Map each event to a `ScheduleRow`: start time in `score`/bulb style, title as the matchup, location as the court. Tag rows from the title pattern above.
 2. **Fallback: the Google embed iframe.** Light only. Set `bgcolor` to `#FFFFFF`, hide the title, print and tabs, use Agenda view on phones, and lock the page to Day.
 3. **Always add** "Add to my calendar" (the calendar's public subscribe link) under the tray. For parents this is worth more than the page itself.
 
