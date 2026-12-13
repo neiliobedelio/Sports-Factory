@@ -15,14 +15,16 @@
 <body>
 <div class="sb-on" style="min-height: 100vh; background: var(--ground); color: var(--text); font-family: var(--font-text)">
 
+<!-- Join Today: fixed, top right -->
+<a class="join-fab" href="#evaluations"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"></path></svg><span>Join Today!</span></a>
+
 <!-- Nav island: always visible -->
-<div class="wrap" style="position: sticky; top: 16px; z-index: 10; display: flex; justify-content: center; padding: 16px var(--space-8) 0; box-sizing: border-box">
+<div class="wrap nav-wrap" style="position: sticky; top: 16px; z-index: 10; display: flex; justify-content: center; padding: 16px var(--space-8) 0; box-sizing: border-box">
   <header class="tsf-island">
     <a class="tsf-wordmark nav-logo" href="#top" aria-label="Sports Factory home" style="display: block; padding: 4px 0"><img src="images/logo-night.png" alt="Sports Factory" style="display: block; height: 40px; width: auto"></a>
     <nav aria-label="Main"><a href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#foundation">Foundation</a></nav>
     <div class="tsf-row-flex" style="flex-wrap: nowrap">
       <a class="tsf-btn tsf-btn-secondary nav-sched" href="#evaluations">See schedule</a>
-      <a class="tsf-btn tsf-btn-primary" href="#evaluations">Register <span class="tsf-btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a>
       <button class="menu-btn" aria-label="Open menu" style="place-items: center; width: 48px; height: 48px; border: 1px solid var(--control-border); border-radius: var(--radius-pill); background: transparent; color: var(--text); cursor: pointer">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
       </button>
@@ -33,8 +35,13 @@
 <!-- Hero: Lights On + Letterbox + The Stretch -->
 <section id="top" class="wrap" style="max-width: 1424px; margin: 0 auto; padding: var(--space-6) var(--space-8) 0; box-sizing: border-box">
   <div class="frame" style="position: relative; height: clamp(420px, 50vw, 720px); border-radius: var(--radius-tray); background: var(--surface-raised); overflow: hidden">
-    <div class="lit" style="position: absolute; inset: 0">
-      <img style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; min-width: 0; object-fit: cover; object-position: 50% 33.5404%" src="images/hero.webp">
+    <div class="lit" style="position: absolute; inset: 0" aria-roledescription="carousel" aria-label="Sports Factory photos">
+        <img class="slide is-on" src="images/hero.webp" alt="Player in a white jersey dribbling up the court" style="object-position: 50% 33.5404%">
+        <img class="slide" src="images/slide-club.jpg" alt="Two players battling for the ball during a game" style="object-position: 50% 58%" loading="lazy">
+        <img class="slide" src="images/slide-volleyball.jpg" alt="Volleyball players celebrating a point at the net" style="object-position: 50% 40%" loading="lazy">
+        <img class="slide" src="images/slide-academy.jpg" alt="Athlete with a basketball on his shoulder" style="object-position: 50% 30%" loading="lazy">
+        <img class="slide" src="images/slide-girls.jpg" alt="Two girls in black with a basketball in the gym" style="object-position: 50% 22%" loading="lazy">
+        <img class="slide" src="images/slide-serve.jpg" alt="Volleyball player reaching up to serve" style="object-position: 50% 25%" loading="lazy">
     </div>
     <svg viewBox="0 0 1360 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none" fill="none" stroke="#A3BDB5" stroke-opacity="0.3" stroke-width="2">
       <rect x="560" y="-10" width="240" height="300" rx="28"></rect>
@@ -46,9 +53,27 @@
     <div class="lights" aria-hidden="true" style="position: absolute; top: 11%; left: 0; right: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 14px 32px; pointer-events: none"><i></i><i></i><i></i><i></i></div>
     <div class="hero-scrim" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(to top right, rgba(11,31,26,0.8) 0%, rgba(11,31,26,0) 45%)"></div>
     <img class="hero-logo" src="images/logo-night.png" alt="Sports Factory">
+    <div class="hero-cap ra" aria-live="polite"><span class="bulb lit-w" style="font-size: 28px"><span class="off" aria-hidden="true">88</span><span data-slide-num>01</span></span><span class="hero-cap-t" data-slide-cap>Development league</span></div>
+    <aside class="hero-panel" aria-label="Opening soon">
+      <button type="button" class="hp-toggle" data-hp="toggle" aria-expanded="false" aria-controls="hp-body"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><span>Opening Soon: Oro Valley</span><svg class="hp-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+      <div class="hp-body" id="hp-body">
+        <p class="hp-sub ra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Opening Soon: Oro Valley Location</p>
+        <h2 class="hp-title ra">Bringing Out the Maximum Potential of Every Athlete</h2>
+        <p class="hp-desc ra">Southern Arizona’s #1 youth development basketball program for all ages and skill levels.</p>
+        <div class="hp-dots">
+          <button type="button" class="hp-dot on" data-slide="0" aria-label="Show photo 1 of 6: Development league" aria-current="true"><i></i></button>
+            <button type="button" class="hp-dot" data-slide="1" aria-label="Show photo 2 of 6: Club basketball" aria-current="false"><i></i></button>
+            <button type="button" class="hp-dot" data-slide="2" aria-label="Show photo 3 of 6: Tucson Volleyball Factory" aria-current="false"><i></i></button>
+            <button type="button" class="hp-dot" data-slide="3" aria-label="Show photo 4 of 6: Training academy" aria-current="false"><i></i></button>
+            <button type="button" class="hp-dot" data-slide="4" aria-label="Show photo 5 of 6: Girls division" aria-current="false"><i></i></button>
+            <button type="button" class="hp-dot" data-slide="5" aria-label="Show photo 6 of 6: Volleyball development league" aria-current="false"><i></i></button>
+          <button type="button" class="hp-pause" data-hp="pause" aria-label="Pause slideshow"><svg data-icon="play" hidden width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg><svg data-icon="pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg></button>
+        </div>
+      </div>
+    </aside>
   </div>
   <div style="padding: var(--space-12) var(--space-6) 0; display: flex; flex-direction: column; gap: var(--space-6)">
-    <h1 class="tsf-d tsf-d-xl tsf-stretch" style="font-size: 84px; line-height: 0.92; font-weight: 900; letter-spacing: 0px; font-style: normal; font-family: &quot;Anybody&quot;, &quot;Arial Narrow&quot;, system-ui, sans-serif">The Maximum Potential<br>of Every Athlete</h1>
+    <h1 class="tsf-d tsf-d-xl h1-chars" style="font-size: 84px; line-height: 0.92; font-weight: 900; letter-spacing: 0px; font-style: normal; font-family: &quot;Anybody&quot;, &quot;Arial Narrow&quot;, system-ui, sans-serif" aria-label="The Maximum Potential of Every Athlete"><span aria-hidden="true"><span class="wd"><span class="ch" style="--i: 0">T</span><span class="ch" style="--i: 1">h</span><span class="ch" style="--i: 2">e</span></span> <span class="wd"><span class="ch" style="--i: 4">M</span><span class="ch" style="--i: 5">a</span><span class="ch" style="--i: 6">x</span><span class="ch" style="--i: 7">i</span><span class="ch" style="--i: 8">m</span><span class="ch" style="--i: 9">u</span><span class="ch" style="--i: 10">m</span></span> <span class="wd"><span class="ch" style="--i: 12">P</span><span class="ch" style="--i: 13">o</span><span class="ch" style="--i: 14">t</span><span class="ch" style="--i: 15">e</span><span class="ch" style="--i: 16">n</span><span class="ch" style="--i: 17">t</span><span class="ch" style="--i: 18">i</span><span class="ch" style="--i: 19">a</span><span class="ch" style="--i: 20">l</span></span><br><span class="wd"><span class="ch" style="--i: 22">o</span><span class="ch" style="--i: 23">f</span></span> <span class="wd"><span class="ch" style="--i: 25">E</span><span class="ch" style="--i: 26">v</span><span class="ch" style="--i: 27">e</span><span class="ch" style="--i: 28">r</span><span class="ch" style="--i: 29">y</span></span> <span class="wd"><span class="ch" style="--i: 31">A</span><span class="ch" style="--i: 32">t</span><span class="ch" style="--i: 33">h</span><span class="ch" style="--i: 34">l</span><span class="ch" style="--i: 35">e</span><span class="ch" style="--i: 36">t</span><span class="ch" style="--i: 37">e</span></span></span></h1>
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-6)">
       <p style="margin: 0; font-size: 19px; line-height: 1.5; color: var(--text-muted); max-width: 40ch">Youth basketball and volleyball in Tucson. Evaluations start January 16.</p>
       <div class="tsf-row-flex">
@@ -64,7 +89,7 @@
   <div class="tsf-tray">
     <div class="board cols" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); align-items: center; padding: var(--space-8) var(--space-12)">
       <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4)">
-        <div class="bulb lit-a" data-roll="0" style="font-size: 96px" id="countdown" aria-label="Days to tip-off"><span class="off" aria-hidden="true">88</span><span aria-hidden="true">34</span></div>
+        <div class="bulb lit-a" data-roll="0" style="font-size: 96px" id="countdown" aria-label="Days to tip-off"><span class="off" aria-hidden="true">88</span><span aria-hidden="true">--</span></div>
         <span class="plaque">Days to tip-off</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center">
@@ -82,57 +107,103 @@
   </div>
 </section>
 
-<!-- Programs: sport switch -->
+<!-- League logos -->
+<section class="wrap chapter" aria-label="Our leagues" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) 0; box-sizing: border-box">
+  <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4); text-align: center; padding-bottom: var(--space-12)">
+    <p style="margin: 0; font-weight: 700; font-size: 15px; color: var(--brand)">Our leagues</p>
+    <h2 class="tsf-d tsf-d-md">Three programs. One home court.</h2>
+  </div>
+  <div class="leagues">
+    <button type="button" class="league" data-pick="3" aria-controls="ppanel3">
+      <img src="images/leagues/peak.png" alt="" width="160" height="160">
+      <span class="league-name">Peak Basketball</span>
+      <span class="league-sub">Dreamteam Academy</span>
+    </button>
+    <button type="button" class="league" data-pick="0" aria-controls="ppanel0">
+      <img src="images/leagues/basketball-factory.png" alt="" width="160" height="160">
+      <span class="league-name">Tucson Basketball Factory</span>
+      <span class="league-sub">Development league and club</span>
+    </button>
+    <button type="button" class="league" data-pick="1" aria-controls="ppanel1">
+      <img src="images/leagues/volleyball-factory.png" alt="" width="160" height="160">
+      <span class="league-name">Tucson Volleyball Factory</span>
+      <span class="league-sub">Development league</span>
+    </button>
+  </div>
+</section>
+
+<!-- Programs: four tabs -->
 <section id="programs" class="wrap chapter" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) 0; box-sizing: border-box">
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-6); padding: 0 var(--space-6) var(--space-12)">
     <div style="display: flex; flex-direction: column; gap: var(--space-4); max-width: 720px">
       <h2 class="tsf-d tsf-d-md">Two sports. One Factory.</h2>
       <p style="margin: 0; font-size: 19px; line-height: 1.5; color: var(--text-muted)">Bringing out the maximum potential of every athlete, from a first league season to club competition.</p>
     </div>
-    <div class="tsf-switch" data-sport="hoops" role="group" aria-label="Sport">
-      <span class="tsf-switch-pill" aria-hidden="true"></span>
-      <button type="button" aria-pressed="true" data-s="hoops">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"></path></svg>Basketball</button>
-      <button type="button" aria-pressed="false" data-s="volley">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l7.8 4.5M12 12l-7.8 4.5M7 4.6c2.6 2.4 4 5.2 5 7.4M20.6 9.2c-3.3-.6-6.3.3-8.6 2.8M8.3 20.2c.4-3.4 1.6-6 3.7-8.2"></path></svg>Volleyball</button>
-    </div>
+    <div class="ptabs" role="tablist" aria-label="Programs"><button type="button" role="tab" id="ptab0" aria-controls="ppanel0" aria-selected="true" tabindex="0" class="ptab on" data-pick="0">Development league</button><button type="button" role="tab" id="ptab1" aria-controls="ppanel1" aria-selected="false" tabindex="-1" class="ptab" data-pick="1">Volleyball</button><button type="button" role="tab" id="ptab2" aria-controls="ppanel2" aria-selected="false" tabindex="-1" class="ptab" data-pick="2">Club basketball</button><button type="button" role="tab" id="ptab3" aria-controls="ppanel3" aria-selected="false" tabindex="-1" class="ptab" data-pick="3">Training academy</button></div>
   </div>
 
-  <div data-panel="hoops">
-  <div class="tsf-tray">
+  <div class="tsf-tray prog-panel" role="tabpanel" id="ppanel0" aria-labelledby="ptab0">
     <div class="cols" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
-      <img style="width: 100%; min-height: 520px; height: 630px; border-radius: var(--radius-core); display: block; min-width: 0; object-fit: cover" src="images/basketball.webp">
+      <div class="flyers n2"><img class="flyer" src="images/flyers/basketball-league.png" alt="Winter basketball development league flyer: starts January 16, schedule and divisions"><img class="flyer" src="images/flyers/basketball-girls.png" alt="Winter basketball development league, all girls division flyer: starts January 16"></div>
       <div class="tsf-core" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4)">
         <span class="tsf-tag tsf-tag-solid tsf-tag-hoops" style="align-self: flex-start">Basketball</span>
-        <h3 class="tsf-headline" style="font-size: 30px">Tucson Basketball Factory</h3>
-        <p style="margin: 0; color: var(--text-muted)">At Tucson Basketball Factory, we go beyond the game. Strong fundamentals, real confidence and a love for the game, in a positive, encouraging environment.</p>
-        <div style="margin-top: var(--space-2)">
-          <a class="prog" href="#evaluations"><div><div style="font-weight: 700; font-size: 17px">Development league</div><div style="font-size: 14px; color: var(--text-muted)">Coed, Pre-K to high school</div></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-          <a class="prog" href="#evaluations"><div><div style="font-weight: 700; font-size: 17px">Girls development league</div><div style="font-size: 14px; color: var(--text-muted)">Girls-only teams, same development focus</div></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-          <a class="prog" href="#contact"><div><div style="font-weight: 700; font-size: 17px">Club basketball</div><div style="font-size: 14px; color: var(--text-muted)">Coed and girls teams for higher-level competition</div></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-          <a class="prog" href="#contact"><div><div style="font-weight: 700; font-size: 17px">Training academy</div><div style="font-size: 14px; color: var(--text-muted)">Structured skill training outside league play</div></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
-          <a class="prog" href="#contact"><div><div style="font-weight: 700; font-size: 17px">After school clinics</div><div style="font-size: 14px; color: var(--text-muted)">Skill reps and game concepts, relaxed setting</div></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+        <h3 class="tsf-headline" style="font-size: 30px">Tucson Basketball Factory Development League</h3>
+        <p style="margin: 0; color: var(--text-muted)">At Tucson Basketball Factory, we go beyond the game.</p><p style="margin: 0; color: var(--text-muted)">Our Development League is designed to help young athletes build strong basketball fundamentals, gain confidence, and develop a true understanding and love for the game in a positive, encouraging environment.</p>
+        <dl class="facts"><div class="fact"><dt>Coed evaluations</dt><dd>Saturday, January 16, 2027: Pre-K to K at 9 AM, grades 1 to 3 at 10 AM, 4 to 6 at 11 AM, 7 to high school at 12 PM</dd></div><div class="fact"><dt>Girls evaluations</dt><dd>Saturday, January 16, 2027 at 1 PM</dd></div><div class="fact"><dt>Location</dt><dd>Tanque Verde Lutheran Church, 8625 E. Tanque Verde Rd., Tucson, AZ 85749</dd></div></dl>
+        <div class="tsf-row-flex" style="margin-top: auto; padding-top: var(--space-2)">
+          <a class="tsf-btn tsf-btn-primary" href="#evaluations">Register <span class="tsf-btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a>
+          <a class="tsf-btn tsf-btn-secondary" href="#evaluations">See schedule</a>
         </div>
       </div>
     </div>
   </div>
-  </div>
 
-  <div data-panel="volley" hidden>
-  <div class="tsf-tray">
+  <div class="tsf-tray prog-panel" role="tabpanel" id="ppanel1" hidden aria-labelledby="ptab1">
     <div class="cols" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
-      <div data-picture-slot="" style="width: 100%; min-height: 520px; height: 100%; border-radius: var(--radius-core); background: var(--surface); color: var(--text-muted); font-size: 14px; display: flex; align-items: center; justify-content: center">Volleyball match photo</div>
+      <div class="flyers n1"><img class="flyer" src="images/flyers/volleyball-league.png" alt="Winter volleyball development league flyer: begins January 16 at 3 PM, grades 3 to 8, girls"></div>
       <div class="tsf-core" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4)">
         <span class="tsf-tag tsf-tag-solid tsf-tag-volley" style="align-self: flex-start">Volleyball</span>
         <h3 class="tsf-headline" style="font-size: 30px">Tucson Volleyball Factory</h3>
-        <p style="margin: 0; color: var(--text-muted)">The same commitment to quality coaching, skill development and positive culture, brought to the volleyball community. Fundamentals, technique and confidence come first.</p>
-        <div style="margin-top: var(--space-2)">
-          <a class="prog" href="#evaluations"><div><div style="font-weight: 700; font-size: 17px">Volleyball development league</div><div style="font-size: 14px; color: var(--text-muted)">Evaluations Saturday, January 16 at 3 PM</div></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+        <p style="margin: 0; color: var(--text-muted)">Tucson Volleyball Factory brings the same commitment to quality coaching, skill development, and positive culture to the volleyball community.</p><p style="margin: 0; color: var(--text-muted)">Our program is designed to help athletes build strong fundamentals, improve technique, and grow confidence on the court.</p>
+        <dl class="facts"><div class="fact"><dt>Evaluations</dt><dd>Saturday, January 16, 2027 at 3 PM</dd></div><div class="fact"><dt>Location</dt><dd>Tanque Verde Lutheran Church, 8625 E. Tanque Verde Rd., Tucson, AZ 85749</dd></div></dl>
+        <div class="tsf-row-flex" style="margin-top: auto; padding-top: var(--space-2)">
+          <a class="tsf-btn tsf-btn-primary" href="#evaluations">Register <span class="tsf-btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a>
+          <a class="tsf-btn tsf-btn-secondary" href="#evaluations">See schedule</a>
         </div>
-        <a class="tsf-btn tsf-btn-secondary" href="#evaluations" style="align-self: flex-start; margin-top: auto">See schedule</a>
       </div>
     </div>
   </div>
+
+  <div class="tsf-tray prog-panel" role="tabpanel" id="ppanel2" hidden aria-labelledby="ptab2">
+    <div class="cols" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+      <div class="flyers n2"><img class="flyer" src="images/flyers/club-tryouts.png" alt="Basketball tryouts for club teams flyer: January 4 and 11"><img class="flyer" src="images/flyers/girls-club-tryouts.png" alt="Girls club teams basketball tryouts flyer: January 5 and 12"></div>
+      <div class="tsf-core" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4)">
+        <span class="tsf-tag tsf-tag-solid tsf-tag-hoops" style="align-self: flex-start">Basketball</span>
+        <h3 class="tsf-headline" style="font-size: 30px">Club Basketball</h3>
+        <p style="margin: 0; color: var(--text-muted)">Club Teams (Coed and Girls) are designed for athletes ready to compete at a higher level.</p><p style="margin: 0; color: var(--text-muted)">These teams are built for players seeking strong competition, advanced skill development, and exposure against top-tier talent.</p>
+        <dl class="facts"><div class="fact"><dt>Club tryouts</dt><dd>Monday, January 4 and Monday, January 11 at Tanque Verde Lutheran Church</dd></div><div class="fact"><dt>Girls club tryouts</dt><dd>Tuesday, January 5 and Tuesday, January 12 at Christ Presbyterian Church, 6565 E. Broadway Blvd.</dd></div></dl>
+        <div class="tsf-row-flex" style="margin-top: auto; padding-top: var(--space-2)">
+          <a class="tsf-btn tsf-btn-primary" href="#evaluations">Register <span class="tsf-btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a>
+          <a class="tsf-btn tsf-btn-secondary" href="#evaluations">See schedule</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tsf-tray prog-panel" role="tabpanel" id="ppanel3" hidden aria-labelledby="ptab3">
+    <div class="cols" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+      <div class="flyers photo"><img src="images/slide-academy.jpg" alt="Athlete holding a basketball on his shoulder" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-core); display: block"></div>
+      <div class="tsf-core" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4)">
+        <span class="tsf-tag tsf-tag-solid tsf-tag-hoops" style="align-self: flex-start">Basketball</span>
+        <h3 class="tsf-headline" style="font-size: 30px">Training Academy</h3>
+        <p style="margin: 0; color: var(--text-muted)">Training Academy is designed for athletes who want consistent, focused skill development outside of league play.</p><p style="margin: 0; color: var(--text-muted)">This program emphasizes fundamentals, technique, and basketball IQ through structured training sessions led by experienced coaches.</p>
+        <dl class="facts"><div class="fact"><dt>Questions</dt><dd>Coach Joe, 520-347-0709</dd></div></dl>
+        <div class="tsf-row-flex" style="margin-top: auto; padding-top: var(--space-2)">
+          <a class="tsf-btn tsf-btn-primary" href="#evaluations">Register <span class="tsf-btn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a>
+          <a class="tsf-btn tsf-btn-secondary" href="#evaluations">See schedule</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -270,6 +341,35 @@
   </div>
 </section>
 
+<!-- Testimonials -->
+<section id="reviews" class="wrap chapter" aria-roledescription="carousel" aria-label="What parents say" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) 0; box-sizing: border-box">
+  <div class="tsf-tray">
+    <div class="tv" data-tv>
+      <div class="tv-band" aria-hidden="true"></div>
+      <div class="tv-tab"><span>What parents say</span></div>
+      <div class="cols tv-grid" style="display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-8); align-items: center">
+        <figure class="tv-quote ra" aria-live="polite" style="margin: 0">
+          <blockquote style="margin: 0"><p class="tv-q"><span class="tv-mark" aria-hidden="true">“</span><span data-t="pre">My son has grown</span> <em class="tv-em" data-t="em">tremendously</em> <span data-t="post">in their basketball program.</span>”</p></blockquote>
+          <figcaption class="tv-by"><span data-t="by">Emma Batty</span>, Google review</figcaption>
+        </figure>
+        <div class="tv-score">
+          <div class="bulb lit-a" style="font-size: 104px"><span class="off" aria-hidden="true">8.8</span>5.0</div>
+          <div class="tv-stars" aria-label="5 out of 5 stars"><svg width="26" height="26" viewBox="0 0 24 24" fill="#FFB35C" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"></path></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="#FFB35C" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"></path></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="#FFB35C" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"></path></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="#FFB35C" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"></path></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="#FFB35C" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"></path></svg></div>
+          <span class="plaque">10 Google reviews</span>
+        </div>
+      </div>
+      <div class="tv-controls">
+        <button type="button" class="tv-btn" data-tv-go="prev" aria-label="Previous review"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+        <div class="tv-dots">
+          <button type="button" class="tv-dot on" data-tv-dot="0" aria-label="Show review 1 of 6, from Emma Batty" aria-current="true"></button><button type="button" class="tv-dot" data-tv-dot="1" aria-label="Show review 2 of 6, from Rachel" aria-current="false"></button><button type="button" class="tv-dot" data-tv-dot="2" aria-label="Show review 3 of 6, from Nicole Wingate" aria-current="false"></button><button type="button" class="tv-dot" data-tv-dot="3" aria-label="Show review 4 of 6, from Dannye Valdenegro" aria-current="false"></button><button type="button" class="tv-dot" data-tv-dot="4" aria-label="Show review 5 of 6, from Albyn Cariaga" aria-current="false"></button><button type="button" class="tv-dot" data-tv-dot="5" aria-label="Show review 6 of 6, from David Katz" aria-current="false"></button>
+        </div>
+        <button type="button" class="tv-btn" data-tv-go="next" aria-label="Next review"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        <span class="tv-count"><span class="bulb lit-w" style="font-size: 22px"><span class="off" aria-hidden="true">8/8</span><span data-t="pos">1/6</span></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Footer -->
 <footer id="contact" class="wrap chapter" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) var(--space-12); box-sizing: border-box">
   <h2 class="tsf-d tsf-d-lg" style="padding: 0 var(--space-6) var(--space-12)">We go beyond the game.</h2>
@@ -300,7 +400,9 @@
 </footer>
 
 </div>
-<script>window.TSF_COACHES = [{"name": "Coach Joe", "photo": "images/coach-joe.webp", "paras": ["With over 30 years of coaching experience, Coach Joe is recognized as one of Southern Arizona’s most respected leaders in youth basketball. His career spans every level of play, from grassroots development to advanced competition, giving him the insight and expertise to help athletes succeed at every stage.", "Throughout his career, Coach Joe has guided hundreds of athletes toward achieving their dream of playing college and professional basketball.", "Parents trust him not only for his proven results but also for his dedication to developing the whole person: building confidence, leadership, resilience, and discipline alongside basketball skills.", "When your child trains with Coach Joe, they gain more than game knowledge. They gain the mindset and tools to thrive both on the court and in life."]}, {"name": "Coach James", "photo": "images/coach-james.jpg", "paras": ["Before joining Tucson Basketball Factory, Coach James built his foundation in basketball as a player at Saguaro High School in Tucson, AZ. His love for the game deepened when he became a father and began coaching his two young sons. What started as a family passion quickly grew into success, as he led their YMCA team with skill, dedication, and heart.", "While still a fierce competitor, Coach James’s greatest passion lies in teaching kids and shaping young minds. He brings patience, encouragement, and structure to every practice, helping players grow not just in their basketball skills, but also in confidence, teamwork, and discipline.", "Parents appreciate his ability to connect with athletes at every level, creating an environment where players feel supported, challenged, and inspired to give their best. For Coach James, the win isn’t just on the scoreboard. It’s watching kids develop as athletes and as people."]}, {"name": "Coach Nikki", "photo": "images/coach-nikki.jpg", "paras": ["After a standout high school basketball career, Coach Nikki continued her education at the University of Arizona, earning her Bachelor of Science degree. Combining her love for athletics with her education, she went on to build a remarkable career as a professional fitness trainer for over 25 years.", "Coach Nikki brings that same dedication and expertise to the court, where her passion for basketball shines as brightly as her passion for helping young athletes grow. Her approach blends technical skill development with fitness, discipline, and encouragement, ensuring players not only improve their game but also build strength, resilience, and confidence.", "Parents and players alike are inspired by her ability to motivate, mentor, and uplift.", "For Coach Nikki, every practice is an opportunity to shape both the athlete and the person, creating a foundation for long-term success in sports and in life."]}, {"name": "Coach Ricky", "photo": "images/coach-ricky.jpg", "paras": ["Coach Ricky brings both playing and coaching experience to Tucson Basketball Factory, paired with a deep passion for helping young athletes reach their full potential. Ricky began coaching, where he discovered his gift for connecting with kids and motivating them to push past limits.", "Coach Ricky emphasizes discipline, fundamentals, and teamwork while creating an environment where players feel supported and challenged. His coaching style blends competitiveness with encouragement, ensuring every athlete, no matter their skill level, develops both on the court and in character.", "Parents appreciate his energy, mentorship, and the way he inspires athletes to bring their best effort every day.", "For Coach Ricky, basketball is more than a game. It’s a tool to build leaders and lifelong confidence."]}, {"name": "Coach Alyssa", "photo": "images/coach-alyssa.jpg", "paras": ["Alyssa Dunne is a Tucson native and University of Arizona alumna who grew up immersed in Arizona Basketball. From attending games to spending time around the teams her father coached, basketball has always been a central part of her life. Alyssa played through high school and now shares her love for the game with her own children and the athletes at Young Americans. She’s passionate about player development and finds her greatest joy in watching kids grow in confidence each season, especially when they score their very first basket."]}, {"name": "Coach David", "photo": "", "paras": ["Coach David’s love for basketball was sparked during the iconic 1997 Chicago Bulls vs. Utah Jazz Finals. From that moment on, the game captured his heart. He grew up playing basketball and later transitioned into coaching when his own children began playing. Coach David finds great fulfillment in helping young athletes develop their skills, confidence, and love for the game, while learning lessons that serve them both on and off the court."]}, {"name": "Coach Jennie", "photo": "", "paras": ["Coach Jennie grew up in the Northeast playing competitive basketball and softball from an early age through high school. She believes sports are one of the most powerful ways to teach life lessons and is grateful for the opportunity to support both the skill development and character growth of young athletes as a coach."]}];</script>
+<script>window.TSF_COACHES = [{"name": "Coach Joe", "photo": "images/coach-joe.webp", "paras": ["With over 30 years of coaching experience, Coach Joe is recognized as one of Southern Arizona’s most respected leaders in youth basketball. His career spans every level of play, from grassroots development to advanced competition, giving him the insight and expertise to help athletes succeed at every stage.", "Throughout his career, Coach Joe has guided hundreds of athletes toward achieving their dream of playing college and professional basketball.", "Parents trust him not only for his proven results but also for his dedication to developing the whole person: building confidence, leadership, resilience, and discipline alongside basketball skills.", "When your child trains with Coach Joe, they gain more than game knowledge. They gain the mindset and tools to thrive both on the court and in life."]}, {"name": "Coach James", "photo": "images/coach-james.jpg", "paras": ["Before joining Tucson Basketball Factory, Coach James built his foundation in basketball as a player at Saguaro High School in Tucson, AZ. His love for the game deepened when he became a father and began coaching his two young sons. What started as a family passion quickly grew into success, as he led their YMCA team with skill, dedication, and heart.", "While still a fierce competitor, Coach James’s greatest passion lies in teaching kids and shaping young minds. He brings patience, encouragement, and structure to every practice, helping players grow not just in their basketball skills, but also in confidence, teamwork, and discipline.", "Parents appreciate his ability to connect with athletes at every level, creating an environment where players feel supported, challenged, and inspired to give their best. For Coach James, the win isn’t just on the scoreboard. It’s watching kids develop as athletes and as people."]}, {"name": "Coach Nikki", "photo": "images/coach-nikki.jpg", "paras": ["After a standout high school basketball career, Coach Nikki continued her education at the University of Arizona, earning her Bachelor of Science degree. Combining her love for athletics with her education, she went on to build a remarkable career as a professional fitness trainer for over 25 years.", "Coach Nikki brings that same dedication and expertise to the court, where her passion for basketball shines as brightly as her passion for helping young athletes grow. Her approach blends technical skill development with fitness, discipline, and encouragement, ensuring players not only improve their game but also build strength, resilience, and confidence.", "Parents and players alike are inspired by her ability to motivate, mentor, and uplift.", "For Coach Nikki, every practice is an opportunity to shape both the athlete and the person, creating a foundation for long-term success in sports and in life."]}, {"name": "Coach Ricky", "photo": "images/coach-ricky.jpg", "paras": ["Coach Ricky brings both playing and coaching experience to Tucson Basketball Factory, paired with a deep passion for helping young athletes reach their full potential. Ricky began coaching, where he discovered his gift for connecting with kids and motivating them to push past limits.", "Coach Ricky emphasizes discipline, fundamentals, and teamwork while creating an environment where players feel supported and challenged. His coaching style blends competitiveness with encouragement, ensuring every athlete, no matter their skill level, develops both on the court and in character.", "Parents appreciate his energy, mentorship, and the way he inspires athletes to bring their best effort every day.", "For Coach Ricky, basketball is more than a game. It’s a tool to build leaders and lifelong confidence."]}, {"name": "Coach Alyssa", "photo": "images/coach-alyssa.jpg", "paras": ["Alyssa Dunne is a Tucson native and University of Arizona alumna who grew up immersed in Arizona Basketball. From attending games to spending time around the teams her father coached, basketball has always been a central part of her life. Alyssa played through high school and now shares her love for the game with her own children and the athletes at Young Americans. She’s passionate about player development and finds her greatest joy in watching kids grow in confidence each season, especially when they score their very first basket."]}, {"name": "Coach David", "photo": "", "paras": ["Coach David’s love for basketball was sparked during the iconic 1997 Chicago Bulls vs. Utah Jazz Finals. From that moment on, the game captured his heart. He grew up playing basketball and later transitioned into coaching when his own children began playing. Coach David finds great fulfillment in helping young athletes develop their skills, confidence, and love for the game, while learning lessons that serve them both on and off the court."]}, {"name": "Coach Jennie", "photo": "", "paras": ["Coach Jennie grew up in the Northeast playing competitive basketball and softball from an early age through high school. She believes sports are one of the most powerful ways to teach life lessons and is grateful for the opportunity to support both the skill development and character growth of young athletes as a coach."]}];
+window.TSF_SLIDES = [{"src": "images/hero.webp", "pos": "50% 33.5404%", "cap": "Development league", "alt": "Player in a white jersey dribbling up the court"}, {"src": "images/slide-club.jpg", "pos": "50% 58%", "cap": "Club basketball", "alt": "Two players battling for the ball during a game"}, {"src": "images/slide-volleyball.jpg", "pos": "50% 40%", "cap": "Tucson Volleyball Factory", "alt": "Volleyball players celebrating a point at the net"}, {"src": "images/slide-academy.jpg", "pos": "50% 30%", "cap": "Training academy", "alt": "Athlete with a basketball on his shoulder"}, {"src": "images/slide-girls.jpg", "pos": "50% 22%", "cap": "Girls division", "alt": "Two girls in black with a basketball in the gym"}, {"src": "images/slide-serve.jpg", "pos": "50% 25%", "cap": "Volleyball development league", "alt": "Volleyball player reaching up to serve"}];
+window.TSF_REVIEWS = [{"by": "Emma Batty", "pre": "My son has grown", "em": "tremendously", "post": "in their basketball program."}, {"by": "Rachel", "pre": "Over the last two years I have watched my son", "em": "grow", "post": "and develop new skills not only physically but mentally."}, {"by": "Nicole Wingate", "pre": "The coaches challenge them and push them to be", "em": "better.", "post": "Our boys have improved so much."}, {"by": "Dannye Valdenegro", "pre": "Coach Joe and his Amazing team has truly been a", "em": "blessing", "post": "to the youth of Tucson."}, {"by": "Albyn Cariaga", "pre": "My child joined this league three months ago, and we have already seen", "em": "significant improvement", "post": "in his basketball skills."}, {"by": "David Katz", "pre": "I was told by a friend to try out Coach Joe and his program and have been with them going on", "em": "4 years", "post": "now."}];</script>
 <script src="js/main.js"></script>
 </body>
 </html>

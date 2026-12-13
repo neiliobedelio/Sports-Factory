@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=Bebas+Neue&display=swap");
 
 /* Base */
 body { margin:0; background:var(--ground); color:var(--text); font-family:var(--font-text); font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; }
@@ -88,3 +89,53 @@ body { margin:0; background:var(--ground); color:var(--text); font-family:var(--
 .tsf-switch button[aria-pressed="true"] { color:var(--on-category); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration:0s !important; animation:none !important; } }
+
+/* Scoreboard bulbs (Doto dot-matrix). Load Doto with the Google Fonts link in the README. */
+.tsf-bulb { position:relative; display:inline-block; font-family:var(--font-bulb, "Doto", var(--font-display)); font-weight:900; font-variation-settings:"ROND" 100; line-height:1; letter-spacing:.02em; font-variant-numeric:tabular-nums; white-space:pre; }
+.tsf-bulb .off { position:absolute; left:0; top:0; opacity:.13; text-shadow:none; pointer-events:none; }
+.tsf-bulb-white { color:var(--bulb-white); text-shadow:var(--glow-bulb); }
+.tsf-bulb-amber { color:var(--bulb-amber); text-shadow:0 0 3px rgba(255,190,110,.9), 0 0 16px rgba(242,140,60,.55); }
+.tsf-bulb-brand { color:var(--brand); text-shadow:0 0 3px rgba(255,140,170,.85), 0 0 14px rgba(255,92,135,.5); }
+.tsf-board { background:var(--board); border-radius:var(--radius-core); box-shadow:inset 0 0 0 1px var(--line), inset 0 2px 24px rgba(0,0,0,.45); }
+.tsf-plaque { display:inline-flex; align-items:center; justify-content:center; height:40px; padding:0 20px; border-radius:var(--radius-plaque); background:var(--plaque); color:var(--plaque-ink); font-family:var(--font-display); font-weight:900; font-size:20px; font-variation-settings:"wdth" 100; box-shadow:0 0 0 3px var(--plaque-edge), 0 0 22px rgba(244,241,228,.35); }
+.sb-off .tsf-bulb { font-family:var(--font-display); font-weight:800; font-variation-settings:"wdth" 58; text-shadow:none; letter-spacing:0; }
+.sb-off .tsf-bulb .off { display:none; }
+
+/* Bulb button: the one big call to action in a view */
+.tsf-btn-bulb { height:60px; padding:0 8px 0 26px; gap:var(--space-4); background:var(--bulb-ground); border:1.5px solid var(--brand); color:var(--brand); }
+.tsf-btn-bulb:hover { background:#10271F; }
+.tsf-btn-bulb .tsf-bulb { font-size:26px; }
+.tsf-btn-bulb .tsf-btn-icon { width:44px; height:44px; background:var(--brand); color:var(--on-brand); }
+.tsf-btn-bulb.is-white { border-color:var(--control-border); color:var(--bulb-white); }
+.tsf-btn-bulb.is-white .tsf-btn-icon { background:var(--bulb-white); color:var(--saguaro); }
+
+/* Logo in the nav island and on the hero */
+.tsf-logo img { display:block; height:40px; width:auto; transition:filter var(--dur-reveal) var(--ease-glide), transform var(--dur-ui) var(--ease-snap); }
+.tsf-logo:hover img { filter:drop-shadow(0 0 10px rgba(255,92,135,.45)); transform:translateY(-1px); }
+.tsf-hero-logo { position:absolute; left:clamp(20px,3.5vw,48px); bottom:clamp(16px,2.5vw,36px); height:clamp(52px,8vw,112px); width:auto; z-index:2; filter:drop-shadow(0 6px 24px rgba(3,12,10,.55)); }
+@keyframes tsf-logo-on { 0%{opacity:.25} 20%{opacity:1} 28%{opacity:.4} 40%{opacity:1} 100%{opacity:1} }
+@media (prefers-reduced-motion: no-preference) { .tsf-logo img { animation:tsf-logo-on 900ms steps(1,end) 300ms both; } }
+
+/* Coach card and bio panel */
+.tsf-coach { display:flex; flex-direction:column; flex:0 0 280px; }
+.tsf-coach img { width:100%; aspect-ratio:4/5; border-radius:var(--radius-core); object-fit:cover; object-position:50% 20%; display:block; }
+.tsf-coach-body { padding:var(--space-4) var(--space-4) var(--space-3); display:flex; flex-direction:column; gap:var(--space-2); flex-grow:1; }
+.tsf-coach-name { margin:0; font:700 21px/1.25 var(--font-text); }
+.tsf-coach-line { margin:0; font-size:15px; line-height:1.45; color:var(--text-muted); }
+.tsf-read-bio { margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:6px; height:44px; padding:0; border:0; background:none; font:700 15px/1 var(--font-text); color:var(--brand); cursor:pointer; }
+.tsf-read-bio:hover { color:var(--text); }
+.tsf-bio { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:var(--space-2); }
+.tsf-bio > img { width:100%; height:100%; min-height:420px; border-radius:var(--radius-core); object-fit:cover; object-position:50% 20%; display:block; }
+
+/* Phones: Bebas Neue headlines, no width scrub */
+@media (max-width: 767px) {
+  .tsf-d, .tsf-headline { font-family:var(--font-condensed, "Bebas Neue", var(--font-display)); font-weight:400; font-variation-settings:normal; letter-spacing:.01em; line-height:.92; animation:none; }
+  .tsf-d-xl { font-size:76px; }
+  .tsf-d-lg { font-size:64px; }
+  .tsf-d-md { font-size:48px; }
+  .tsf-headline { font-size:34px; }
+  .tsf-bio { grid-template-columns:minmax(0,1fr); }
+  .tsf-bio > img { min-height:0; height:320px; }
+  .tsf-btn-bulb { height:56px; }
+  .tsf-btn-bulb .tsf-bulb { font-size:22px; }
+}
