@@ -4,7 +4,8 @@
   // On a local preview, or with ?demo in the address, it falls back to the sample files in data/sample-exposure.
   var MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  var demoOK = /[?&]demo\b/.test(location.search) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
+  // Sample data is allowed everywhere except the live domain (previews, GitHub Pages, opening the files directly).
+  var demoOK = /[?&]demo\b/.test(location.search) || !/(^|\.)sportsfactory\.info$/i.test(location.hostname);
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function bulb(text, ghost, cls) { return '<span class="bulb ' + (cls || 'lit-w') + '"><span class="off" aria-hidden="true">' + ghost + '</span>' + esc(text) + '</span>'; }
   function parseDate(d, t) {
@@ -12,13 +13,23 @@
     if (tm) { h = (+tm[1] % 12) + (/pm/i.test(tm[3]) ? 12 : 0); mi = +tm[2]; }
     return new Date(+m[2], +m[0] - 1, +m[1], h, mi);
   }
+  function sample(type, event) {
+    // Loaded as a script (not fetch) so it also works when the page is opened as a file.
+    var key = type + '-' + event;
+    return new Promise(function (resolve, reject) {
+      if (window.TSF_SAMPLE && window.TSF_SAMPLE[key]) return resolve(window.TSF_SAMPLE[key]);
+      var s = document.createElement('script');
+      s.src = 'data/sample-exposure/' + key + '.js';
+      s.onload = function () { (window.TSF_SAMPLE && window.TSF_SAMPLE[key]) ? resolve(window.TSF_SAMPLE[key]) : reject(new Error('no sample')); };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
   function load(type, event) {
+    if (location.protocol === 'file:') return sample(type, event);
     return fetch('/api/exposure?type=' + type + '&event=' + event, { headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .catch(function (err) {
-        if (!demoOK) throw err;
-        return fetch('data/sample-exposure/' + type + '-' + event + '.json').then(function (r) { if (!r.ok) throw err; return r.json(); });
-      });
+      .catch(function (err) { if (!demoOK) throw err; return sample(type, event); });
   }
   function divChips(box, divisions, onPick) {
     var bar = box.querySelector('.exp-div');

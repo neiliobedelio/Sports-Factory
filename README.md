@@ -63,7 +63,7 @@ Responses are cached for 5 minutes, so a new score shows up within about 5 minut
 
 Each new season: update the event IDs in `EVENTS` at the top of the function and on each league page (`data-event` attributes), and replace `data/rosters-fall-2026.json` with the new rosters.
 
-Previews: on `localhost`, or with `?demo` added to a page address, the pages fall back to the sample data and show a "Sample data" tag. The live site never shows sample data.
+Previews: anywhere except the live domain (sportsfactory.info), including GitHub Pages and opening the files straight from your computer, the pages fall back to the sample data in `data/sample-exposure/` when Exposure data isn't available, and show a "Sample data" tag. On sportsfactory.info they never do (add `?demo` to a page address to force it there).
 
 ## Themes
 
