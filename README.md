@@ -20,6 +20,7 @@ python3 -m http.server 8000
 | `volleyball-development-league.html` | Volleyball Development League (was `/copy-of-after-school-clinics`) |
 | `club-basketball.html` | Club Basketball: Tucson Basketball Factory and PEAK pathways, tryouts, monthly fees (was `/general-9-2`) |
 | `basketball-training-academy.html` | Training Academy schedule, drop-in registration, liability waiver, camps (was `/general-9-3`) |
+| `css/nav.css`, `js/nav.js` | Programs dropdown in the nav (hover or click on desktop, arrow keys and Escape) and the menu sheet for tablets and phones |
 | `css/program.css`, `js/program.js` | Shared program-page layout, Exposure Events loader, scoreboard roll |
 | `css/bundle.css` | Design system component classes (`tsf-*`), copied from the design system |
 | `css/site.css` | Night theme tokens as CSS variables, the scoreboard bulb style, page layout and breakpoints |
@@ -38,6 +39,8 @@ python3 -m http.server 8000
 - Turn the bulbs off by changing `sb-on` to `sb-off` on the page wrapper.
 
 ## Program pages
+
+The Programs menu lists the pages in the same order as the current site's menu. To add a program, add its `prog-link` to the dropdown and the menu sheet in `index.html`, then rebuild the program pages so their nav matches.
 
 Every program page uses the same section order: hero (photo, league badge, title, Register), At a glance scoreboard, About (with the season flyer), Schedule and Standings (Exposure Events widgets on a light card), Teams, Register band, More programs, then the shared footer. Club and Training Academy swap Schedule/Standings/Teams for their own sections (pathways, tryouts, fees; weekly schedule, registration and waiver, camps).
 

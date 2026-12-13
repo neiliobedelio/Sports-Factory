@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap">
 <link rel="stylesheet" href="css/bundle.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/nav.css">
 <link rel="stylesheet" href="css/program.css">
 <link rel="canonical" href="club-basketball.html">
 </head>
@@ -24,14 +25,32 @@
 <div class="wrap nav-wrap" style="position: sticky; top: 16px; z-index: 10; display: flex; justify-content: center; padding: 16px var(--space-8) 0; box-sizing: border-box">
   <header class="tsf-island">
     <a class="tsf-wordmark nav-logo" href="index.html" aria-label="Sports Factory home" style="display: block; padding: 4px 0"><img src="images/logo-night.png" alt="Sports Factory" style="display: block; height: 40px; width: auto"></a>
-    <nav aria-label="Main"><a href="index.html#programs">Programs</a><a href="index.html#coaches">Coaches</a><a href="index.html#foundation">Foundation</a></nav>
+    <nav aria-label="Main"><div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-programs">Programs<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <div class="nav-dd-panel" id="nav-programs" hidden>
+          <a class="prog-link" href="volleyball-development-league.html"><img src="images/leagues/volleyball-factory.png" alt="" width="44" height="44"><span><b>Volleyball Development League</b><small>Girls, grades 3 to 8</small></span></a>
+          <a class="prog-link" href="basketball-development-league.html"><img src="images/leagues/basketball-factory.png" alt="" width="44" height="44"><span><b>Basketball Development League</b><small>Pre-K to high school, 4-on-4</small></span></a>
+          <a class="prog-link" href="girls-basketball-development-league.html"><img src="images/leagues/basketball-factory.png" alt="" width="44" height="44"><span><b>Girls Development League</b><small>Basketball for girls, grades 5 to 8</small></span></a>
+          <a class="prog-link" href="club-basketball.html"><img src="images/leagues/peak.png" alt="" width="44" height="44"><span><b>Club Basketball</b><small>Tucson Basketball Factory and PEAK</small></span></a>
+          <a class="prog-link" href="basketball-training-academy.html"><img src="images/leagues/basketball-factory.png" alt="" width="44" height="44"><span><b>Basketball Training Academy</b><small>Weekly skill sessions and camps</small></span></a>
+          <a class="prog-all" href="index.html#programs">Compare all programs<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+        </div>
+      </div><a href="index.html#coaches">Coaches</a><a href="index.html#foundation">Foundation</a></nav>
     <div class="tsf-row-flex" style="flex-wrap: nowrap">
       <a class="tsf-btn tsf-btn-secondary nav-sched" href="index.html#evaluations">See schedule</a>
-      <button class="menu-btn" aria-label="Open menu" style="place-items: center; width: 48px; height: 48px; border: 1px solid var(--control-border); border-radius: var(--radius-pill); background: transparent; color: var(--text); cursor: pointer">
+      <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="m-menu" style="place-items: center; width: 48px; height: 48px; border: 1px solid var(--control-border); border-radius: var(--radius-pill); background: transparent; color: var(--text); cursor: pointer">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
       </button>
     </div>
   </header>
+  <div class="m-menu" id="m-menu" hidden>
+    <h2>Programs</h2>
+    <a class="prog-link" href="volleyball-development-league.html"><img src="images/leagues/volleyball-factory.png" alt="" width="44" height="44"><span><b>Volleyball Development League</b><small>Girls, grades 3 to 8</small></span></a>
+    <a class="prog-link" href="basketball-development-league.html"><img src="images/leagues/basketball-factory.png" alt="" width="44" height="44"><span><b>Basketball Development League</b><small>Pre-K to high school, 4-on-4</small></span></a>
+    <a class="prog-link" href="girls-basketball-development-league.html"><img src="images/leagues/basketball-factory.png" alt="" width="44" height="44"><span><b>Girls Development League</b><small>Basketball for girls, grades 5 to 8</small></span></a>
+    <a class="prog-link" href="club-basketball.html"><img src="images/leagues/peak.png" alt="" width="44" height="44"><span><b>Club Basketball</b><small>Tucson Basketball Factory and PEAK</small></span></a>
+    <a class="prog-link" href="basketball-training-academy.html"><img src="images/leagues/basketball-factory.png" alt="" width="44" height="44"><span><b>Basketball Training Academy</b><small>Weekly skill sessions and camps</small></span></a>
+    <div class="m-links"><a href="index.html#coaches">Coaches</a><a href="index.html#foundation">Foundation</a><a href="index.html#evaluations">See schedule</a><a href="index.html#contact">Contact us</a></div>
+  </div>
 </div>
 
 <section id="top" class="wrap" style="max-width: 1424px; margin: 0 auto; padding: var(--space-6) var(--space-8) 0; box-sizing: border-box">
@@ -180,6 +199,7 @@
 </footer>
 
 </div>
+<script src="js/nav.js"></script>
 <script src="js/program.js"></script>
 </body>
 </html>
