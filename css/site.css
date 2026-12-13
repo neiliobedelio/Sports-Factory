@@ -34,6 +34,12 @@ a{color:var(--brand)}a:hover{color:var(--text)}
 .menu-btn{display:none !important}
 /* Scoreboard bulbs: Doto dot-matrix, unlit 8s behind, glow on the lit dots */
 .bulb{position:relative;display:inline-block;font-family:"Doto",var(--font-display);font-weight:900;font-variation-settings:"ROND" 100;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:pre}
+.bulb.dark .off{opacity:.13}
+.bulb.dark,.bulb.rolling{color:transparent !important;text-shadow:none !important}
+.bulb.rolling .off{opacity:1}
+.lit-w.rolling .off{color:#F2FFF8;text-shadow:0 0 3px rgba(230,255,244,.9),0 0 14px rgba(150,255,205,.45)}
+.lit-a.rolling .off{color:#FFB35C;text-shadow:0 0 3px rgba(255,190,110,.9),0 0 16px rgba(242,140,60,.55)}
+.sb-off .bulb.dark,.sb-off .bulb.rolling{color:inherit !important}
 .bulb .off{position:absolute;left:0;top:0;opacity:.13;text-shadow:none;pointer-events:none}
 .lit-w{color:#F2FFF8;text-shadow:0 0 3px rgba(230,255,244,.9),0 0 14px rgba(150,255,205,.45)}
 .lit-a{color:#FFB35C;text-shadow:0 0 3px rgba(255,190,110,.9),0 0 16px rgba(242,140,60,.55)}

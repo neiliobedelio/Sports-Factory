@@ -26,6 +26,38 @@
     el.setAttribute('aria-label', days + ' days to tip-off');
   }
 
+  // Scoreboard roll: bulb numbers stay dark until seen, flick through random
+  // characters, then lock left to right. The real value stays in the DOM.
+  (function () {
+    var els = document.querySelectorAll('[data-roll]');
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var LETTERS = 'ABCDEFGHJKLMNPRSTUVWXYZ', DIGITS = '0123456789';
+    function roll(el) {
+      var off = el.querySelector('.off'), ghost = off.textContent;
+      var fin = el.textContent.slice(ghost.length).padStart(ghost.length, ' ');
+      var k = Number(el.dataset.roll), wait = 12 + 3 * (k % 3), f = 0;
+      el.classList.remove('dark'); el.classList.add('rolling');
+      var t = setInterval(function () {
+        f++;
+        var lock = f - wait;
+        if (lock >= fin.length) {
+          clearInterval(t); off.textContent = ghost; el.classList.remove('rolling'); return;
+        }
+        off.textContent = fin.split('').map(function (ch, i) {
+          if (/[\s:\/]/.test(ch) || i < lock) return ch;
+          return /\d/.test(ch) ? DIGITS[Math.random() * 10 | 0] : LETTERS[Math.random() * LETTERS.length | 0];
+        }).join('');
+      }, 70);
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { io.unobserve(e.target); roll(e.target); }
+      });
+    }, { threshold: 0.4 });
+    els.forEach(function (el) { el.classList.add('dark'); io.observe(el); });
+  })();
+
   // Coach bios: one full-width panel under the cards.
   var coaches = window.TSF_COACHES || [];
   var bio = document.getElementById('bio');
