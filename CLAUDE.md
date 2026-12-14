@@ -24,10 +24,12 @@ Eleventy turns content files into static pages. Content and layout are separate:
 | Images | `src/images/` (flyers in `flyers/`, league badges in `leagues/`) |
 | Styles and scripts | `src/css/`, `src/js/` |
 | Exposure API proxy (server function) | `netlify/functions/exposure.mjs` (reads its allowed events from integrations.json) |
+| Google Calendar proxy (server function) | `netlify/functions/calendar.mjs` (reads the calendars from integrations.json) |
+| Schedule page | `src/schedule.njk` (a `calendar` section showing all calendars) |
 
 Text fields in data files and front matter accept Markdown links, and these tokens: `{phone}`, `{email}`, `{contact}`, `{location:<key>}` (keys from `site.json` locations). Use the tokens instead of typing the phone, email or address again.
 
-Program pages are lists of sections. Each section has a `type` that matches a file in `src/_includes/blocks/`; the comment at the top of each block file lists its fields. Available types: `about`, `camps`, `exposure-schedule`, `exposure-standings`, `facts-and-flyers`, `glance`, `more-programs`, `pathways`, `pricing`, `register-band`, `registration`, `rosters`, `statement`, `weekly-schedule`. Reorder, add or remove sections by editing the list. Buttons take a `label` and exactly one of `href`, `form` (Jotform key) or `payment` (payment key).
+Program pages are lists of sections. Each section has a `type` that matches a file in `src/_includes/blocks/`; the comment at the top of each block file lists its fields. Available types: `about`, `calendar`, `camps`, `exposure-schedule`, `exposure-standings`, `facts-and-flyers`, `glance`, `more-programs`, `pathways`, `pricing`, `register-band`, `registration`, `rosters`, `statement`, `weekly-schedule`. Reorder, add or remove sections by editing the list. Buttons take a `label` and exactly one of `href`, `form` (Jotform key) or `payment` (payment key).
 
 ## How to make a change
 
@@ -49,8 +51,8 @@ Never edit `_site/` (build output) or a generated `_redirects` file; edit the so
 - **Brand.** Story pages (home, programs, coaches) are always the dark Night theme. Prickly pear (#FF5C87 at night) is the only action colour; Sunset orange is the basketball tag colour and Monsoon blue is the volleyball tag colour, for tags and data only. Scoreboard bulb numbers (the Doto font) are for numbers, dates, times and big single-line buttons, 24px and up. No stock photography: real Factory photos only. Write "Sports Factory", "Tucson Basketball Factory", "Tucson Volleyball Factory" exactly that way.
 - **Images.** Put new images in `src/images/` with a lowercase-hyphenated name. Resize to at most 2000px wide (flyers about 1200px) and keep each file under about 400 KB (convert big photos to .webp or .jpg). Every image needs alt text that describes it; for a flyer, include its key date and who it's for.
 - **SEO.** Every page needs `seo.title` (under about 60 characters, ending "| Sports Factory, Tucson") and `seo.description` (70 to 160 characters). If a page's address changes or a page is removed, add a row to `src/_data/redirects.json` from the old address to the best new page. Never delete existing redirect rows.
-- **Third-party embeds.** Schedules and standings come from Exposure Events; forms come from Jotform. Don't paste raw embed code into pages: add the ID to `integrations.json` and reference its key.
-- **Secrets.** API keys (Exposure) live in Netlify environment variables, never in the repo.
+- **Third-party embeds.** League games, scores and standings come from Exposure Events; practices, evaluations, clinics and tryouts come from Google Calendar (the calendar IDs are in `integrations.json`; individual events are edited in Google Calendar, not here); forms come from Jotform. Don't paste raw embed code into pages: add the ID to `integrations.json` and reference its key.
+- **Secrets.** API keys (Exposure, Google Calendar) live in Netlify environment variables, never in the repo.
 
 ## Common requests
 

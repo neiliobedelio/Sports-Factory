@@ -50,6 +50,7 @@ export default function (eleventyConfig) {
   // Scoreboard "unlit" bulbs behind a value: every letter or digit becomes 8, punctuation stays.
   eleventyConfig.addFilter("ghost", (v) => String(v).replace(/[A-Za-z0-9]/g, "8"));
   eleventyConfig.addFilter("digits", digits);
+  eleventyConfig.addFilter("dictKeys", (o) => Object.keys(o || {}).filter((k) => !k.startsWith("_")));
   // Clock times line up in the bulbs: " 9:00" and "10:00" take the same width.
   eleventyConfig.addFilter("padTime", (t) => String(t).padStart(5, " "));
   eleventyConfig.addFilter("absUrl", (path) => new URL(path || "/", site.url).href);

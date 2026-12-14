@@ -40,10 +40,10 @@
       { "label": "Foundation", "href": "/#foundation" }
     ],
     "menuExtraLinks": [
-      { "label": "See schedule", "href": "/#evaluations" },
+      { "label": "See schedule", "href": "/schedule/" },
       { "label": "Contact us", "href": "/#contact" }
     ],
-    "scheduleButton": { "label": "See schedule", "href": "/#evaluations" },
+    "scheduleButton": { "label": "See schedule", "href": "/schedule/" },
     "joinButton": { "label": "Join Today!", "href": "/#evaluations" },
     "compareLabel": "Compare all programs",
     "compareHref": "/#programs"

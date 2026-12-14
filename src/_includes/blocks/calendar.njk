@@ -1,0 +1,35 @@
+{#- Schedule from Coach Nikki's Google Calendars, drawn by js/calendar.js (the page must load it; the
+    program layout and the Schedule page do).
+    calendars: keys in integrations.googleCalendar.calendars (default: all of them, in that order)
+    divisions: only show events whose [Division] matches one of these (optional, e.g. ["Girls"])
+    eyebrow, heading, intro (optional) -#}
+{%- import "partials/macros.njk" as ui -%}
+{%- set gc = integrations.googleCalendar -%}
+{%- set keys = s.calendars or (gc.calendars | dictKeys) -%}
+{%- set cals = [] -%}
+{%- for k in keys %}{% set c = gc.calendars | lookup(k, "Google calendar") %}{% set cals = cals.concat([{ key: k, name: c.name, sport: c.sport, id: c.id }]) %}{% endfor -%}
+{%- set sid = s.id or "calendar" -%}
+<section id="{{ sid }}" class="sec wrap" aria-labelledby="{{ sid }}-h">
+  {{ ui.secHead({ eyebrow: s.eyebrow, heading: s.heading or "Schedule", intro: s.intro }, sid) }}
+  <div class="exp cal" data-cal>
+    <script type="application/json">{{ { calendars: cals, divisions: s.divisions or [], contactHref: site.footer.contactButton.href } | scriptJson | safe }}</script>
+    <div class="exp-bar"><div class="ptabs cal-cals" role="group" hidden></div><div class="ptabs exp-when" role="group" aria-label="Show"><button type="button" class="ptab on" data-when="upcoming" aria-pressed="true">Upcoming</button><button type="button" class="ptab" data-when="past" aria-pressed="false">Past two weeks</button></div><span class="exp-sample" hidden>Sample data</span></div>
+    <div class="exp-bar"><div class="ptabs exp-div" role="group" aria-label="Division" hidden></div></div>
+    <div class="tsf-tray"><div class="tsf-core exp-body" aria-live="polite"><p class="exp-msg">Loading the schedule…</p></div></div>
+    <p class="embed-note"><span data-cal-updated></span><span data-cal-partial hidden>One calendar didn’t load, so some events may be missing. </span>Times are Tucson time.</p>
+    {%- set subs = [] %}{% for c in cals %}{% if c.id %}{% set subs = subs.concat([c]) %}{% endif %}{% endfor %}
+    <div class="cal-subscribe">
+      <h3>Add it to your phone</h3>
+      {%- if subs.length %}
+      <p>Subscribe once and new dates and changes show up in your own calendar automatically.</p>
+      <ul>
+      {%- for c in subs %}
+        <li><b>{{ c.name }}</b><a class="tsf-btn tsf-btn-secondary" href="https://calendar.google.com/calendar/render?cid={{ c.id | urlencode }}" target="_blank" rel="noopener">Google Calendar</a><a class="tsf-btn tsf-btn-secondary" href="webcal://calendar.google.com/calendar/ical/{{ c.id | urlencode }}/public/basic.ics">iPhone or Outlook</a></li>
+      {%- endfor %}
+      </ul>
+      {%- else %}
+      <p>Subscribe links for Google Calendar, iPhone and Outlook appear here once the club’s calendars are connected.</p>
+      {%- endif %}
+    </div>
+  </div>
+</section>

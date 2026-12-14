@@ -46,7 +46,7 @@ const programs = readdirSync(progDir).filter((f) => f.endsWith(".md")).map((f) =
   }
   return { file: `src/programs/${f}`, slug: f.replace(/\.md$/, ""), data };
 });
-const programUrls = new Set(["/", ...programs.map((p) => `/${p.slug}/`)]);
+const programUrls = new Set(["/", "/schedule/", ...programs.map((p) => `/${p.slug}/`)]);
 
 // ---- Generic checks --------------------------------------------------------------------------
 const SPORTS = ["basketball", "volleyball"];
@@ -110,6 +110,13 @@ if (integrations) {
   }
 }
 
+const cals = integrations?.googleCalendar?.calendars || {};
+if (integrations) for (const [k, c] of Object.entries(cals)) {
+  if (!SPORTS.includes(c.sport)) err("integrations.json", `Google calendar "${k}" sport must be basketball or volleyball.`);
+  if (!c.id) warn("integrations.json", `Google calendar "${k}" has no id yet; previews show sample events and the live site shows a "contact us" message.`);
+  else if (!/^[^\s@]+@(group\.calendar\.google\.com|gmail\.com|[a-z0-9.-]+)$/i.test(c.id)) err("integrations.json", `Google calendar "${k}" id should look like abc123@group.calendar.google.com.`);
+}
+
 const formRef = (key, where) => key && !forms[key] && err(where, `form "${key}" isn't in integrations.json (jotform.forms).`);
 const payRef = (key, where) => key && !pays[key] && err(where, `payment "${key}" isn't in integrations.json (payments.links).`);
 const linkRef = (href, where) => {
@@ -141,6 +148,7 @@ for (const { file, slug, data } of programs) {
     const where = `${file} sections[${i}] (${s.type})`;
     if (!BLOCKS.has(s.type)) return err(where, `unknown section type. Available: ${[...BLOCKS].sort().join(", ")}.`);
     if (s.type.startsWith("exposure-") && !ev[s.event]) err(where, `event "${s.event}" isn't in integrations.json (exposure.events).`);
+    if (s.type === "calendar") (s.calendars || []).forEach((k) => { if (!cals[k]) err(where, `calendar "${k}" isn't in integrations.json (googleCalendar.calendars).`); });
     if (s.type === "rosters" && !rosters?.programs?.[s.roster]) err(where, `roster "${s.roster}" isn't in rosters.json.`);
     if (s.type === "registration") {
       formRef(s.form?.key, where);

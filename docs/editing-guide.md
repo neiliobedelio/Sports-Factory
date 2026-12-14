@@ -94,6 +94,6 @@ Some content is managed in other tools and shows up on the site automatically, s
 
 - **Game schedules, scores and standings:** Exposure Events. Updates appear on the league pages within about 5 minutes.
 - **Registration and contact form questions:** Jotform. Edit the form in Jotform; the site shows the latest version.
-- **Practice and event calendar:** Google Calendar (Coach Nikki). Use the title pattern `[Division] Team vs Opponent`; see `docs/integrations.md`.
+- **Practices, evaluations, clinics and tryouts:** Google Calendar (Coach Nikki). They appear on the Schedule page within about 5 minutes. Start every event title with the division in square brackets, like `[Girls] Practice` or `[1st to 3rd grade] Jazz vs Nets`, so parents can filter by division, and put the court and place in Location.
 
 When a new season starts in Exposure or a brand-new form is made in Jotform, its number changes, and that's when you ask Claude to update the site.

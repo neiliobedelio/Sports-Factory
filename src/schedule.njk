@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+permalink: /schedule/
+title: Schedule
+styles: ["/css/program.css"]
+scripts: ["/js/calendar.js"]
+seo:
+  title: Schedule | Sports Factory, Tucson
+  description: "Practices, games, evaluations, clinics and tryouts for Tucson Basketball Factory and Tucson Volleyball Factory, with links to add them to your phone."
+page_content:
+  heading: Schedule
+  lede: Practices, games, evaluations and clinics for every Sports Factory program. Pick a calendar or a division, or add the whole thing to your phone.
+  section:
+    type: calendar
+    heading: What’s next
+    eyebrow: Basketball and volleyball
+---
+{#- Schedule page. The brand plan has utility pages follow the visitor's light/dark setting (theme: device), but the
+    Day theme has no scoreboard-bulb style or light-background logo yet, so this page stays Night for now.
+    Calendars and their IDs: src/_data/integrations.json (googleCalendar). -#}
+<section id="top" class="wrap" style="max-width: 1424px; margin: 0 auto; padding: var(--space-16) var(--space-8) 0; box-sizing: border-box">
+  <div class="p-head" style="padding-top: 0">
+    <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+      <h1 class="tsf-d tsf-d-xl" style="font-size: clamp(52px, 6.4vw, 92px); line-height: .92">{{ page_content.heading }}</h1>
+      <p class="p-lede">{{ page_content.lede }}</p>
+    </div>
+  </div>
+</section>
+{% set s = page_content.section %}{% include "blocks/calendar.njk" %}

@@ -29,6 +29,8 @@ Content and layout are separate, so the site can be updated (by a person with Cl
 | `src/css/`, `src/js/`, `src/images/`, `src/data/sample-exposure/` | Copied to the site as-is |
 | `scripts/validate.mjs` | Content check that runs before every build: valid JSON/YAML, images exist, keys point at real forms, events, rosters and payment links, first-names-only rosters, SEO fields present. Errors stop the build |
 | `netlify/functions/exposure.mjs` | Holds the Exposure API keys, signs requests and returns schedule and standings as JSON at `/api/exposure`. Its allowed events come from `integrations.json` |
+| `netlify/functions/calendar.mjs` | Reads Coach Nikki's public Google Calendars with the `GOOGLE_CALENDAR_API_KEY` and returns upcoming events as JSON at `/api/calendar?cal=basketball`. Its calendars come from `integrations.json` |
+| `src/schedule.njk`, `src/js/calendar.js` | The Schedule page and the script that draws calendar events (filters by calendar and division, upcoming or past two weeks, subscribe links) |
 | `netlify.toml` | Netlify build settings |
 | `.github/workflows/pages-preview.yml` | Builds a preview to GitHub Pages on pushes to `main` |
 | `design/tokens.json` | Design system tokens |
@@ -61,6 +63,18 @@ The site deploys to Netlify straight from this repo (no build step). The schedul
 
 Responses are cached for 5 minutes, so a new score shows up within about 5 minutes.
 
+## Google Calendar (practices, evaluations, clinics, tryouts)
+
+The Schedule page (`/schedule/`) and any `calendar` section read Coach Nikki's public calendars through `netlify/functions/calendar.mjs`.
+
+1. In each Google Calendar: Settings > Access permissions > Make available to public (See all event details). Copy the Calendar ID from Integrate calendar into `src/_data/integrations.json` (googleCalendar.calendars).
+2. In Google Cloud: create an API key, enable the Google Calendar API, and restrict the key to that API.
+3. In Netlify: add `GOOGLE_CALENDAR_API_KEY` and redeploy.
+
+Until then, previews show sample events (`src/data/sample-calendar/sample.js`, built around the Jan 16 evaluations and the agreed title pattern) with a "Sample data" tag; the live domain shows a "didn't load, contact us" message instead. Once a calendar has an ID, the page shows "Add it to your phone" links (Google Calendar and iCal) for it. Times always display in Tucson time.
+
+The page follows the brand's Night theme for now. Utility pages are meant to follow the device's light/dark setting, but the Day theme still needs a scoreboard-bulb style and a light-background logo; when those exist, add `theme: device` to `src/schedule.njk`.
+
 Each new season: update the event IDs and `season` in `src/_data/integrations.json` (the pages and the function both read them) and replace the rosters in `src/_data/rosters.json`.
 
 Previews: anywhere except the live domain (sportsfactory.info), including Netlify deploy previews, GitHub Pages and `npm start`, the pages fall back to the sample data in `data/sample-exposure/` when Exposure data isn't available, and show a "Sample data" tag. On sportsfactory.info they never do (add `?demo` to a page address to force it there).
@@ -88,7 +102,8 @@ Previews: anywhere except the live domain (sportsfactory.info), including Netlif
 - Volleyball photo and the Under Armour mark (placeholder boxes)
 - Confirm the logo treatment (recoloured for dark backgrounds, tagline line removed) with the client
 - Homepage Register buttons point to `#evaluations`/`#register`; change `register` on each tab in `home.json` and `hero.primary` (which can take a `form:` key) once the registration forms are final and paste `integrations/jotform-custom.css` into the form
-- Schedule: Google Calendar, managed by Coach Nikki (one public calendar per sport, plus evaluations; titles follow `[Division] Team vs Opponent`, see docs/integrations.md). Render rows via the Calendar API with a domain-restricted key; add "Add to my calendar"
+- Schedule: the page and calendar function are built and run on sample events; connect Coach Nikki's calendars (IDs in `integrations.json`, `GOOGLE_CALENDAR_API_KEY` in Netlify)
+- Day theme for utility pages: scoreboard-bulb style for light backgrounds and a light-background logo
 - Stats and standings: Exposure Events. Check whether its widget renders in-page or in an iframe; the API needs signed requests, so it goes through a small server-side function, never page JavaScript
 - Confirm the January 16, 2027 evaluation date and times with the client
 - Confirm photo rights; use Factory athletes with signed media releases before launch

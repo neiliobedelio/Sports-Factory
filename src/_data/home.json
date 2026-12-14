@@ -10,7 +10,7 @@
     "headline": "The Maximum Potential\nof Every Athlete",
     "subhead": "Youth basketball and volleyball in Tucson. Evaluations start January 16.",
     "primary": { "label": "Register", "href": "#evaluations" },
-    "secondary": { "label": "See schedule", "href": "#evaluations" }
+    "secondary": { "label": "See schedule", "href": "/schedule/" }
   },
 
   "announcement": {
@@ -23,7 +23,7 @@
   },
 
   "strip": {
-    "button": { "label": "See schedule", "href": "#evaluations" }
+    "button": { "label": "See schedule", "href": "/schedule/" }
   },
 
   "leagues": {
