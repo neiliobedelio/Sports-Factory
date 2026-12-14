@@ -1,0 +1,33 @@
+{#- Shared footer. Words come from site.json (footer, contact, locations). -#}
+{%- set loc = site.locations[site.homeLocation] -%}
+<footer id="contact" class="wrap chapter" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) var(--space-12); box-sizing: border-box">
+  <h2 class="tsf-d tsf-d-lg" style="padding: 0 var(--space-6) var(--space-12)">{{ site.footer.headline }}</h2>
+  <div class="tsf-tray">
+    <div class="tsf-core cols" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); padding: var(--space-8)">
+      <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+        <div style="font-weight: 700; font-size: 15px; color: var(--text-muted)">Location</div>
+        <div style="font-weight: 700; font-size: 17px">{{ loc.name }}</div>
+        <div style="font-size: 17px">{{ loc.street }}<br>{{ loc.city }}, {{ loc.state }} {{ loc.zip }}</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+        <div style="font-weight: 700; font-size: 15px; color: var(--text-muted)">Contact</div>
+        <a href="mailto:{{ site.contact.email }}" style="font-size: 17px; font-weight: 700; overflow-wrap: anywhere">{{ site.contact.email }}</a>
+        <a href="tel:{{ site.contact.phone | digits }}" style="font-size: 17px; font-weight: 700">{{ site.contact.phone }}</a>
+        <a class="tsf-btn tsf-btn-secondary" href="{{ site.footer.contactButton.href }}" style="align-self: flex-start; margin-top: var(--space-2)">{{ site.footer.contactButton.label }}</a>
+      </div>
+      <div id="foundation" style="display: flex; flex-direction: column; gap: var(--space-2)">
+        <div style="font-weight: 700; font-size: 15px; color: var(--text-muted)">Foundation</div>
+        <a href="{{ site.footer.foundation.href }}" style="font-size: 17px; font-weight: 700">{{ site.footer.foundation.label }}</a>
+        {%- if site.footer.sponsorLogo.src %}
+        <img src="{{ site.footer.sponsorLogo.src }}" alt="{{ site.footer.sponsorLogo.alt }}" style="width: 140px; height: 64px; object-fit: contain; margin-top: var(--space-4)">
+        {%- else %}
+        <div data-picture-slot="contain" style="width: 140px; height: 64px; margin-top: var(--space-4); border-radius: var(--radius-field); background: var(--surface-raised); color: var(--text-muted); font-size: 14px; display: flex; align-items: center; justify-content: center">{{ site.footer.sponsorLogo.placeholder }}</div>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding: var(--space-8) var(--space-6) 0; font-size: 14px; color: var(--text-muted)">
+    <span class="tsf-wordmark">{{ site.name }}</span>
+    <span>{{ site.brands }}</span>
+  </div>
+</footer>

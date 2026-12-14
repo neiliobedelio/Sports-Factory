@@ -1,0 +1,44 @@
+{
+  "_about": "Google reviews quoted on the homepage. The quote is split in three so one phrase can be highlighted: before + highlight + after.",
+  "rating": "5.0",
+  "countLabel": "10 Google reviews",
+  "source": "Google review",
+  "reviews": [
+    {
+      "by": "Emma Batty",
+      "before": "My son has grown",
+      "highlight": "tremendously",
+      "after": "in their basketball program."
+    },
+    {
+      "by": "Rachel",
+      "before": "Over the last two years I have watched my son",
+      "highlight": "grow",
+      "after": "and develop new skills not only physically but mentally."
+    },
+    {
+      "by": "Nicole Wingate",
+      "before": "The coaches challenge them and push them to be",
+      "highlight": "better.",
+      "after": "Our boys have improved so much."
+    },
+    {
+      "by": "Dannye Valdenegro",
+      "before": "Coach Joe and his Amazing team has truly been a",
+      "highlight": "blessing",
+      "after": "to the youth of Tucson."
+    },
+    {
+      "by": "Albyn Cariaga",
+      "before": "My child joined this league three months ago, and we have already seen",
+      "highlight": "significant improvement",
+      "after": "in his basketball skills."
+    },
+    {
+      "by": "David Katz",
+      "before": "I was told by a friend to try out Coach Joe and his program and have been with them going on",
+      "highlight": "4 years",
+      "after": "now."
+    }
+  ]
+}

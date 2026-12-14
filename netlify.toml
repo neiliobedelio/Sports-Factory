@@ -1,26 +1,13 @@
-# Netlify: static site from the repo root, plus the Exposure Events function.
+# Netlify: builds the site with Eleventy (npm run build checks the data first, then writes _site/).
+# If the data check fails, the deploy fails and the live site stays as it was.
+# Redirects from old addresses are generated from src/_data/redirects.json into _site/_redirects.
 [build]
-  publish = "."
+  command = "npm run build"
+  publish = "_site"
   functions = "netlify/functions"
 
-# Old Wix addresses -> new pages
-[[redirects]]
-  from = "/general-9-1"
-  to = "/girls-basketball-development-league.html"
-  status = 301
-[[redirects]]
-  from = "/copy-of-after-school-clinics"
-  to = "/volleyball-development-league.html"
-  status = 301
-[[redirects]]
-  from = "/general-9-2"
-  to = "/club-basketball.html"
-  status = 301
-[[redirects]]
-  from = "/general-9-3"
-  to = "/basketball-training-academy.html"
-  status = 301
-[[redirects]]
-  from = "/basketball-development-league"
-  to = "/basketball-development-league.html"
-  status = 301
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"

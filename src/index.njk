@@ -1,0 +1,257 @@
+---
+layout: layouts/base.njk
+permalink: /
+scripts: ["/js/main.js"]
+---
+{#- Homepage. Words: src/_data/home.json. Lists: slides.json, evaluations.json, coaches.json, reviews.json.
+    Program tabs and league logos are in home.json; the program pages themselves are in src/programs/. -#}
+{%- import "partials/macros.njk" as ui -%}
+{%- set loc = site.locations[evaluations.location] -%}
+{%- set tabs = home.programs.tabs -%}
+
+<!-- Hero: Lights On + Letterbox + The Stretch -->
+<section id="top" class="wrap" style="max-width: 1424px; margin: 0 auto; padding: var(--space-6) var(--space-8) 0; box-sizing: border-box">
+  <div class="frame" style="position: relative; height: clamp(420px, 50vw, 720px); border-radius: var(--radius-tray); background: var(--surface-raised); overflow: hidden">
+    <div class="lit" style="position: absolute; inset: 0" aria-roledescription="carousel" aria-label="{{ site.name }} photos">
+    {%- for sl in slides.slides %}
+        <img class="slide{% if loop.first %} is-on{% endif %}" src="{{ sl.src }}" alt="{{ sl.alt }}" style="object-position: {{ sl.position }}"{% if not loop.first %} loading="lazy"{% endif %}>
+    {%- endfor %}
+    </div>
+    <svg viewBox="0 0 1360 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none" fill="none" stroke="#A3BDB5" stroke-opacity="0.3" stroke-width="2">
+      <rect x="560" y="-10" width="240" height="300" rx="28"></rect>
+      <circle cx="680" cy="290" r="90"></circle>
+      <path d="M260 -10 A420 420 0 0 0 1100 -10"></path>
+      <path d="M0 719H1360"></path>
+      <circle cx="680" cy="720" r="120"></circle>
+    </svg>
+    <div class="lights" aria-hidden="true" style="position: absolute; top: 11%; left: 0; right: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 14px 32px; pointer-events: none"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-scrim" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(to top right, rgba(11,31,26,0.8) 0%, rgba(11,31,26,0) 45%)"></div>
+    <img class="hero-logo" src="{{ site.logo }}" alt="{{ site.name }}">
+    <div class="hero-cap ra" aria-live="polite"><span class="bulb lit-w" style="font-size: 28px"><span class="off" aria-hidden="true">88</span><span data-slide-num>01</span></span><span class="hero-cap-t" data-slide-cap>{{ slides.slides[0].caption }}</span></div>
+    <aside class="hero-panel" aria-label="{{ home.announcement.toggle }}"{% if not home.announcement.show %} hidden{% endif %}>
+      <button type="button" class="hp-toggle" data-hp="toggle" aria-expanded="false" aria-controls="hp-body">{{ ui.icon("pin", 16) }}<span>{{ home.announcement.toggle }}</span><svg class="hp-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+      <div class="hp-body" id="hp-body">
+        <p class="hp-sub ra">{{ ui.icon("pin", 16) }}{{ home.announcement.eyebrow }}</p>
+        <h2 class="hp-title ra">{{ home.announcement.title }}</h2>
+        <p class="hp-desc ra">{{ home.announcement.text }}</p>
+        <div class="hp-dots">
+        {%- for sl in slides.slides %}
+          <button type="button" class="hp-dot{% if loop.first %} on{% endif %}" data-slide="{{ loop.index0 }}" aria-label="Show photo {{ loop.index }} of {{ slides.slides.length }}: {{ sl.caption }}" aria-current="{{ 'true' if loop.first else 'false' }}"><i></i></button>
+        {%- endfor %}
+          <button type="button" class="hp-pause" data-hp="pause" aria-label="Pause slideshow"><svg data-icon="play" hidden width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg><svg data-icon="pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div style="padding: var(--space-12) var(--space-6) 0; display: flex; flex-direction: column; gap: var(--space-6)">
+    <h1 class="tsf-d tsf-d-xl h1-chars" style="font-size: 84px; line-height: 0.92; font-weight: 900; letter-spacing: 0px; font-style: normal; font-family: &quot;Anybody&quot;, &quot;Arial Narrow&quot;, system-ui, sans-serif" aria-label="{{ home.hero.headline | replace('\n', ' ') }}"><span aria-hidden="true">{{ home.hero.headline | letterHeadline | safe }}</span></h1>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-6)">
+      <p style="margin: 0; font-size: 19px; line-height: 1.5; color: var(--text-muted); max-width: 40ch">{{ home.hero.subhead }}</p>
+      <div class="tsf-row-flex">
+        {{ ui.button(home.hero.primary, integrations, "bulb") }}
+        {{ ui.button(home.hero.secondary, integrations, "secondary", "height: 60px") }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scoreboard strip -->
+<section class="wrap" style="max-width: 1424px; margin: 0 auto; padding: var(--space-16) var(--space-8) 0; box-sizing: border-box" aria-label="Countdown to evaluations">
+  <div class="tsf-tray">
+    <div class="board cols" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); align-items: center; padding: var(--space-8) var(--space-12)">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4)">
+        <div class="bulb lit-a" data-roll="0" style="font-size: 96px" id="countdown" data-target="{{ evaluations.start }}" aria-label="{{ evaluations.countdownLabel }}"><span class="off" aria-hidden="true">88</span><span aria-hidden="true">--</span></div>
+        <span class="plaque">{{ evaluations.countdownLabel }}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center">
+        <div class="bulb lit-w" data-roll="1" style="font-size: 64px"><span class="off" aria-hidden="true">{{ evaluations.shortDate | ghost }}</span>{{ evaluations.shortDate }}</div>
+        <div style="font-size: 15px; font-weight: 700; color: #A3BDB5">Evaluations, {{ loc.name }}</div>
+        <div class="tsf-row-flex" style="justify-content: center; margin-top: var(--space-2)">
+        {%- for t in evaluations.stripTags %}
+          <span class="tsf-tag {{ t.sport | tagClass }}">{{ t.label }}</span>
+        {%- endfor %}
+        </div>
+      </div>
+      <div style="display: flex; justify-content: center">
+        <a class="tsf-btn btn-bulb w" href="{{ home.strip.button.href }}"><span class="bulb lit-w">{{ home.strip.button.label }}</span><span class="tsf-btn-icon">{{ ui.icon("arrow") }}</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- League logos -->
+<section class="wrap chapter" aria-label="{{ home.leagues.eyebrow }}" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) 0; box-sizing: border-box">
+  <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4); text-align: center; padding-bottom: var(--space-12)">
+    <p style="margin: 0; font-weight: 700; font-size: 15px; color: var(--brand)">{{ home.leagues.eyebrow }}</p>
+    <h2 class="tsf-d tsf-d-md">{{ home.leagues.heading }}</h2>
+  </div>
+  <div class="leagues">
+  {%- for lg in home.leagues.items %}
+    {%- set pick = 0 %}{% for t in tabs %}{% if t.key == lg.tab %}{% set pick = loop.index0 %}{% endif %}{% endfor %}
+    <button type="button" class="league" data-pick="{{ pick }}" aria-controls="ppanel{{ pick }}">
+      <img src="{{ lg.logo }}" alt="" width="160" height="160">
+      <span class="league-name">{{ lg.name }}</span>
+      <span class="league-sub">{{ lg.sub }}</span>
+    </button>
+  {%- endfor %}
+  </div>
+</section>
+
+<!-- Programs: tabs -->
+<section id="programs" class="wrap chapter" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) 0; box-sizing: border-box">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-6); padding: 0 var(--space-6) var(--space-12)">
+    <div style="display: flex; flex-direction: column; gap: var(--space-4); max-width: 720px">
+      <h2 class="tsf-d tsf-d-md">{{ home.programs.heading }}</h2>
+      <p style="margin: 0; font-size: 19px; line-height: 1.5; color: var(--text-muted)">{{ home.programs.intro }}</p>
+    </div>
+    <div class="ptabs" role="tablist" aria-label="Programs">{% for t in tabs %}<button type="button" role="tab" id="ptab{{ loop.index0 }}" aria-controls="ppanel{{ loop.index0 }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}" class="ptab{% if loop.first %} on{% endif %}" data-pick="{{ loop.index0 }}">{{ t.label }}</button>{% endfor %}</div>
+  </div>
+{% for t in tabs %}
+  <div class="tsf-tray prog-panel" role="tabpanel" id="ppanel{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %} aria-labelledby="ptab{{ loop.index0 }}">
+    <div class="cols" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2)">
+      {%- if t.photo %}
+      <div class="flyers photo"><img src="{{ t.photo.src }}" alt="{{ t.photo.alt }}" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ t.photo.position or '50% 50%' }}; border-radius: var(--radius-core); display: block"></div>
+      {%- else %}
+      {{ ui.flyers(t.flyers) }}
+      {%- endif %}
+      <div class="tsf-core" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4)">
+        <span class="tsf-tag tsf-tag-solid {{ t.sport | tagClass }}" style="align-self: flex-start">{{ t.sport | capitalize }}</span>
+        <h3 class="tsf-headline" style="font-size: 30px">{{ t.title }}</h3>
+        {% for p in t.paragraphs %}<p style="margin: 0; color: var(--text-muted)">{{ p | mdInline | safe }}</p>{% endfor %}
+        {{ ui.facts(t.facts) }}
+        {%- if t.note %}
+        <p style="margin: 0; font-size: 15px; color: var(--text-muted)">{{ t.note | mdInline | safe }}</p>
+        {%- endif %}
+        <div class="tsf-row-flex" style="margin-top: auto; padding-top: var(--space-2)">
+          {{ ui.button({ label: "Register", href: t.register }, integrations) }}
+          {{ ui.button({ label: "Program details", href: t.details }, integrations, "secondary") }}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</section>
+
+<!-- Evaluations: big-date chapter with The Stretch -->
+<section id="evaluations" class="wrap chapter" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) 0; box-sizing: border-box">
+  <div class="cols" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-8); align-items: start; padding: 0 var(--space-6)">
+    <div style="grid-column: span 5; display: flex; flex-direction: column; gap: var(--space-6)">
+      <h2 class="bulb lit-w" data-roll="2" style="margin: 0; font-size: clamp(72px, 8vw, 112px)"><span class="off" aria-hidden="true">{{ evaluations.shortDate | ghost }}</span>{{ evaluations.shortDate }}</h2>
+      <p style="margin: 0; font-size: 19px; line-height: 1.5">{{ evaluations.intro }}</p>
+      <div style="display: flex; gap: var(--space-3); align-items: flex-start">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px; color: var(--brand)"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+        <div><div style="font-weight: 700; font-size: 17px">{{ loc.name }}</div><div style="font-size: 14px; color: var(--text-muted)">{{ loc.street }}, {{ loc.city }}, {{ loc.state }} {{ loc.zip }}</div></div>
+      </div>
+      <div class="tsf-row-flex">
+        {{ ui.button({ label: "Register", href: home.evaluations.registerHref }, integrations, "bulb") }}
+        <a class="tsf-btn tsf-btn-secondary" href="{{ loc.mapsUrl }}" style="height: 60px">{{ home.evaluations.directionsLabel }}</a>
+      </div>
+    </div>
+    <section class="tsf-tray" style="grid-column: span 7" aria-label="Evaluation times">
+      <div class="tsf-core">
+        <div class="tsf-row-flex" style="justify-content: space-between; margin-bottom: var(--space-2)">
+          <h3 class="tsf-headline">{{ evaluations.longDate }}</h3>
+        </div>
+        <div class="tsf-sched">
+        {%- for x in evaluations.sessions %}
+          <div class="tsf-game"><div class="tsf-game-time" style="font-size: 32px">{{ ui.bulb(x.time | padTime, "w", "88:88", false, loop.index0 + 3) }}<small>{{ x.ampm }}</small></div><div class="tsf-game-teams"><b>{{ x.group }}</b><span class="tsf-game-meta">{{ x.program }}</span></div><span class="tsf-tag {{ x.sport | tagClass }}">{{ x.sport | capitalize }}</span></div>
+        {%- endfor %}
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- Coaches: horizontal snap -->
+<section id="coaches" class="chapter" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) 0 0; box-sizing: border-box">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-6); padding: 0 calc(var(--space-8) + var(--space-6)) var(--space-12)">
+    <h2 class="tsf-d tsf-d-md">{{ home.coaches.heading }}</h2>
+    <a class="tsf-btn tsf-btn-secondary" href="{{ home.coaches.button.href }}">{{ home.coaches.button.label }}</a>
+  </div>
+  <div class="snap wrap" style="display: flex; gap: var(--space-4); overflow-x: auto; padding: 0 var(--space-8) var(--space-4); box-sizing: border-box">
+  {%- for c in coaches.coaches %}
+    <article class="tsf-tray coach-card" style="flex: 0 0 280px; display: flex; flex-direction: column">
+      {%- if c.photo %}
+      <img src="{{ c.photo }}" alt="{{ c.name }}" style="width: 100%; aspect-ratio: 4 / 5; border-radius: var(--radius-core); display: block; min-width: 0; object-fit: cover; object-position: {{ c.photoPosition or '50% 20%' }}">
+      {%- else %}
+      <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 5; border-radius: var(--radius-core); background: var(--surface); color: var(--text-muted); font-size: 14px; display: flex; align-items: center; justify-content: center">Coach portrait</div>
+      {%- endif %}
+      <div style="padding: var(--space-4) var(--space-4) var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); flex-grow: 1">
+        <h3 style="margin: 0; font-weight: 700; font-size: 21px">{{ c.name }}</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-muted)">{{ c.summary }}</p>
+        <button type="button" class="read-bio" data-coach="{{ loop.index0 }}" aria-expanded="false" aria-controls="bio" style="margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0; border: 0; background: none; font: 700 15px/1 var(--font-text); color: var(--brand); cursor: pointer">Read bio<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></button>
+      </div>
+    </article>
+  {%- endfor %}
+  </div>
+
+  <!-- Full-width bio: opens in place under the cards -->
+  <div id="bio" hidden>
+  <div class="wrap" style="padding: var(--space-6) var(--space-8) 0; box-sizing: border-box">
+    <div class="tsf-tray" role="region" aria-label="Coach bio" style="box-shadow: var(--shadow-island)">
+      <div class="cols" style="display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2)">
+        <div data-bio-photo>
+          <img src="{{ coaches.coaches[0].photo }}" alt="" class="bio-photo" data-bio-img style="width: 100%; height: 100%; min-height: 420px; border-radius: var(--radius-core); object-fit: cover; object-position: 50% 20%; display: block">
+        </div>
+        <div data-bio-initial hidden>
+          <div class="bio-photo" style="min-height: 420px; border-radius: var(--radius-core); background: var(--surface); display: grid; place-items: center"><span class="bulb lit-w" style="font-size: 140px"><span class="off" aria-hidden="true">8</span><span data-bio-init></span></span></div>
+        </div>
+        <div class="tsf-core" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6)">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4)">
+            <div style="display: flex; flex-direction: column; gap: var(--space-3)">
+              <span class="tsf-tag tsf-tag-hoops" style="align-self: flex-start">Basketball</span>
+              <h3 class="tsf-d tsf-d-md" data-bio-name></h3>
+            </div>
+            <button type="button" data-bio="close" aria-label="Close bio" style="flex-shrink: 0; display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-pill); border: 1px solid var(--control-border); background: transparent; color: var(--text); cursor: pointer">{{ ui.icon("close") }}</button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-4); max-width: 70ch">
+            <div data-bio-paras style="display: contents"></div><template id="para-tpl"><p style="margin: 0; font-size: 17px; line-height: 1.6"></p></template>
+          </div>
+          <div style="margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); flex-wrap: wrap">
+            <div class="bulb lit-w" style="font-size: 28px"><span class="off" aria-hidden="true">8/8</span><span data-bio-pos></span></div>
+            <div class="tsf-row-flex">
+              <button type="button" class="tsf-btn tsf-btn-secondary" data-bio="prev">Previous coach</button>
+              <button type="button" class="tsf-btn tsf-btn-secondary" data-bio="next">Next coach</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+{%- set r0 = reviews.reviews[0] %}
+<section id="reviews" class="wrap chapter" aria-roledescription="carousel" aria-label="{{ home.reviews.label }}" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) 0; box-sizing: border-box">
+  <div class="tsf-tray">
+    <div class="tv" data-tv>
+      <div class="tv-band" aria-hidden="true"></div>
+      <div class="tv-tab"><span>{{ home.reviews.label }}</span></div>
+      <div class="cols tv-grid" style="display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-8); align-items: center">
+        <figure class="tv-quote ra" aria-live="polite" style="margin: 0">
+          <blockquote style="margin: 0"><p class="tv-q"><span class="tv-mark" aria-hidden="true">“</span><span data-t="pre">{{ r0.before }}</span> <em class="tv-em" data-t="em">{{ r0.highlight }}</em> <span data-t="post">{{ r0.after }}</span>”</p></blockquote>
+          <figcaption class="tv-by"><span data-t="by">{{ r0.by }}</span>, {{ reviews.source }}</figcaption>
+        </figure>
+        <div class="tv-score">
+          <div class="bulb lit-a" style="font-size: 104px"><span class="off" aria-hidden="true">{{ reviews.rating | ghost }}</span>{{ reviews.rating }}</div>
+          <div class="tv-stars" aria-label="{{ reviews.rating | int }} out of 5 stars">{% for i in range(0, 5) %}{{ ui.icon("star", 26) }}{% endfor %}</div>
+          <span class="plaque">{{ reviews.countLabel }}</span>
+        </div>
+      </div>
+      <div class="tv-controls">
+        <button type="button" class="tv-btn" data-tv-go="prev" aria-label="Previous review"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+        <div class="tv-dots">
+          {% for rv in reviews.reviews %}<button type="button" class="tv-dot{% if loop.first %} on{% endif %}" data-tv-dot="{{ loop.index0 }}" aria-label="Show review {{ loop.index }} of {{ reviews.reviews.length }}, from {{ rv.by }}" aria-current="{{ 'true' if loop.first else 'false' }}"></button>{% endfor %}
+        </div>
+        <button type="button" class="tv-btn" data-tv-go="next" aria-label="Next review"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        <span class="tv-count"><span class="bulb lit-w" style="font-size: 22px"><span class="off" aria-hidden="true">8/8</span><span data-t="pos">1/{{ reviews.reviews.length }}</span></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- Lists for js/main.js (slideshow, review carousel, coach bios), generated from the data files. -#}
+<script>window.TSF_COACHES = {{ coaches.coaches | mainJs("coaches") | scriptJson | safe }};
+window.TSF_SLIDES = {{ slides.slides | mainJs("slides") | scriptJson | safe }};
+window.TSF_REVIEWS = {{ reviews.reviews | mainJs("reviews") | scriptJson | safe }};</script>

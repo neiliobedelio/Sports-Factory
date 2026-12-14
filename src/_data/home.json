@@ -1,0 +1,136 @@
+{
+  "_about": "Homepage words and settings. Coaches, reviews, slideshow photos and evaluation times have their own files. Text fields marked 'md' accept Markdown links like [text](/page/).",
+
+  "seo": {
+    "title": "Sports Factory | Youth basketball and volleyball in Tucson",
+    "description": "Tucson Basketball Factory and Tucson Volleyball Factory. Youth leagues, club teams, training and clinics. Evaluations Saturday, January 16, 2027."
+  },
+
+  "hero": {
+    "headline": "The Maximum Potential\nof Every Athlete",
+    "subhead": "Youth basketball and volleyball in Tucson. Evaluations start January 16.",
+    "primary": { "label": "Register", "href": "#evaluations" },
+    "secondary": { "label": "See schedule", "href": "#evaluations" }
+  },
+
+  "announcement": {
+    "_about": "The fold-out panel on the hero photo. Set show to false to hide it.",
+    "show": true,
+    "toggle": "Opening Soon: Oro Valley",
+    "eyebrow": "Opening Soon: Oro Valley Location",
+    "title": "Bringing Out the Maximum Potential of Every Athlete",
+    "text": "Southern Arizona’s #1 youth development basketball program for all ages and skill levels."
+  },
+
+  "strip": {
+    "button": { "label": "See schedule", "href": "#evaluations" }
+  },
+
+  "leagues": {
+    "eyebrow": "Our leagues",
+    "heading": "Three programs. One home court.",
+    "items": [
+      { "name": "Peak Basketball", "sub": "Dreamteam Academy", "logo": "/images/leagues/peak.png", "tab": "academy" },
+      { "name": "Tucson Basketball Factory", "sub": "Development league and club", "logo": "/images/leagues/basketball-factory.png", "tab": "development" },
+      { "name": "Tucson Volleyball Factory", "sub": "Development league", "logo": "/images/leagues/volleyball-factory.png", "tab": "volleyball" }
+    ]
+  },
+
+  "programs": {
+    "heading": "Two sports. One Factory.",
+    "intro": "Bringing out the maximum potential of every athlete, from a first league season to club competition.",
+    "tabs": [
+      {
+        "key": "development",
+        "label": "Development league",
+        "sport": "basketball",
+        "title": "Tucson Basketball Factory Development League",
+        "paragraphs": [
+          "At Tucson Basketball Factory, we go beyond the game.",
+          "Our Development League is designed to help young athletes build strong basketball fundamentals, gain confidence, and develop a true understanding and love for the game in a positive, encouraging environment."
+        ],
+        "facts": [
+          { "label": "Coed evaluations", "value": "Saturday, January 16, 2027: Pre-K to K at 9 AM, grades 1 to 3 at 10 AM, 4 to 6 at 11 AM, 7 to high school at 12 PM" },
+          { "label": "Girls evaluations", "value": "Saturday, January 16, 2027 at 1 PM" },
+          { "label": "Location", "value": "{location:tanque-verde}" }
+        ],
+        "note": "Girls only? See the [Girls Development League](/girls-basketball-development-league/).",
+        "flyers": [
+          { "src": "/images/flyers/basketball-league.png", "alt": "Winter basketball development league flyer: starts January 16, schedule and divisions" },
+          { "src": "/images/flyers/basketball-girls.png", "alt": "Winter basketball development league, all girls division flyer: starts January 16" }
+        ],
+        "register": "#evaluations",
+        "details": "/basketball-development-league/"
+      },
+      {
+        "key": "volleyball",
+        "label": "Volleyball",
+        "sport": "volleyball",
+        "title": "Tucson Volleyball Factory",
+        "paragraphs": [
+          "Tucson Volleyball Factory brings the same commitment to quality coaching, skill development, and positive culture to the volleyball community.",
+          "Our program is designed to help athletes build strong fundamentals, improve technique, and grow confidence on the court."
+        ],
+        "facts": [
+          { "label": "Evaluations", "value": "Saturday, January 16, 2027 at 3 PM" },
+          { "label": "Location", "value": "{location:tanque-verde}" }
+        ],
+        "flyers": [
+          { "src": "/images/flyers/volleyball-league.png", "alt": "Winter volleyball development league flyer: begins January 16 at 3 PM, grades 3 to 8, girls" }
+        ],
+        "register": "#evaluations",
+        "details": "/volleyball-development-league/"
+      },
+      {
+        "key": "club",
+        "label": "Club basketball",
+        "sport": "basketball",
+        "title": "Club Basketball",
+        "paragraphs": [
+          "Club Teams (Coed and Girls) are designed for athletes ready to compete at a higher level.",
+          "These teams are built for players seeking strong competition, advanced skill development, and exposure against top-tier talent."
+        ],
+        "facts": [
+          { "label": "Club tryouts", "value": "Monday, January 4 and Monday, January 11 at Tanque Verde Lutheran Church" },
+          { "label": "Girls club tryouts", "value": "Tuesday, January 5 and Tuesday, January 12 at Christ Presbyterian Church, 6565 E. Broadway Blvd." }
+        ],
+        "flyers": [
+          { "src": "/images/flyers/club-tryouts.png", "alt": "Basketball tryouts for club teams flyer: January 4 and 11" },
+          { "src": "/images/flyers/girls-club-tryouts.png", "alt": "Girls club teams basketball tryouts flyer: January 5 and 12" }
+        ],
+        "register": "#evaluations",
+        "details": "/club-basketball/"
+      },
+      {
+        "key": "academy",
+        "label": "Training academy",
+        "sport": "basketball",
+        "title": "Training Academy",
+        "paragraphs": [
+          "Training Academy is designed for athletes who want consistent, focused skill development outside of league play.",
+          "This program emphasizes fundamentals, technique, and basketball IQ through structured training sessions led by experienced coaches."
+        ],
+        "facts": [
+          { "label": "Questions", "value": "Coach Joe, 520-347-0709" }
+        ],
+        "photo": { "src": "/images/slide-academy.jpg", "alt": "Athlete holding a basketball on his shoulder", "position": "50% 30%" },
+        "register": "#evaluations",
+        "details": "/basketball-training-academy/"
+      }
+    ]
+  },
+
+  "evaluations": {
+    "registerHref": "#register",
+    "directionsLabel": "Get directions"
+  },
+
+  "coaches": {
+    "heading": "Coaches who know your name.",
+    "button": { "label": "Meet the coaches", "href": "#coaches" }
+  },
+
+  "reviews": {
+    "label": "What parents say"
+  }
+}

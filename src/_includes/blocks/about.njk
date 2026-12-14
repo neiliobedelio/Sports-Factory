@@ -1,0 +1,13 @@
+{#- About: text (Markdown) on the left, flyers on the right.
+    eyebrow, heading, body (Markdown), facts: [{label, value}] (optional), flyers: [{src, alt}] -#}
+{%- import "partials/macros.njk" as ui -%}
+{%- set sid = s.id or "about" -%}
+<section id="{{ sid }}" class="sec wrap" aria-labelledby="{{ sid }}-h">
+  {{ ui.secHead(s, sid) }}
+  <div class="two">
+    <div class="tsf-tray"><div class="tsf-core" style="padding: var(--space-8); height: 100%; box-sizing: border-box"><div class="prose">{{ s.body | md | safe }}{% if s.facts %}{{ ui.facts(s.facts) }}{% endif %}</div></div></div>
+    {%- if s.flyers and s.flyers.length %}
+    <div class="tsf-tray">{{ ui.flyers(s.flyers, "min-height: 0; height: 100%; box-sizing: border-box") }}</div>
+    {%- endif %}
+  </div>
+</section>

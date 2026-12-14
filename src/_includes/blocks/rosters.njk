@@ -1,0 +1,23 @@
+{#- Teams and rosters from src/_data/rosters.json.
+    roster: a key in rosters.programs (usually the page's file name) -#}
+{%- set divisions = rosters.programs | lookup(s.roster, "roster") -%}
+<section id="{{ s.id or 'teams' }}" class="sec wrap" aria-labelledby="{{ s.id or 'teams' }}-h">
+  <div class="sec-head">
+    <div><p class="eyebrow">{{ s.eyebrow or rosters.season }}</p><h2 id="{{ s.id or 'teams' }}-h" class="tsf-d tsf-d-md">{{ s.heading or "Teams and rosters" }}</h2></div>
+  </div>
+  <div class="rosters">
+  {%- for d in divisions %}
+    <div class="roster-div">{% if d.division %}<h3 class="roster-div-h">{{ d.division }}</h3>{% endif %}
+      <div class="roster-grid">
+      {%- for t in d.teams %}
+        <article class="tsf-tray roster"><div class="tsf-core">
+          <div class="roster-head"><h4>{{ t.name }}</h4><span class="tsf-tag {{ sport | tagClass }}">{{ t.players.length }} players</span></div>
+          <ul class="roster-list">{% for p in t.players %}<li>{{ p }}</li>{% endfor %}</ul>
+        </div></article>
+      {%- endfor %}
+      </div>
+    </div>
+  {%- endfor %}
+  </div>
+  <p class="embed-note">Rosters for the {{ rosters.season }} season, first names only. Spot a mistake? Email <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+</section>

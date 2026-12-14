@@ -1,0 +1,86 @@
+{
+  "_about": "Coaches, in the order they appear. 'summary' is the card text; 'bio' is one string per paragraph. Leave 'photo' empty to show the initial instead.",
+  "coaches": [
+    {
+      "name": "Coach Joe",
+      "photo": "/images/coach-joe.webp",
+      "photoPosition": "50% 20%",
+      "sport": "basketball",
+      "summary": "More than 30 years coaching youth basketball, at every level of the game.",
+      "bio": [
+        "With over 30 years of coaching experience, Coach Joe is recognized as one of Southern Arizona’s most respected leaders in youth basketball. His career spans every level of play, from grassroots development to advanced competition, giving him the insight and expertise to help athletes succeed at every stage.",
+        "Throughout his career, Coach Joe has guided hundreds of athletes toward achieving their dream of playing college and professional basketball.",
+        "Parents trust him not only for his proven results but also for his dedication to developing the whole person: building confidence, leadership, resilience, and discipline alongside basketball skills.",
+        "When your child trains with Coach Joe, they gain more than game knowledge. They gain the mindset and tools to thrive both on the court and in life."
+      ]
+    },
+    {
+      "name": "Coach James",
+      "photo": "/images/coach-james.jpg",
+      "photoPosition": "50% 20%",
+      "sport": "basketball",
+      "summary": "Former Saguaro High School player. Runs patient, structured practices and coached his sons' YMCA team.",
+      "bio": [
+        "Before joining Tucson Basketball Factory, Coach James built his foundation in basketball as a player at Saguaro High School in Tucson, AZ. His love for the game deepened when he became a father and began coaching his two young sons. What started as a family passion quickly grew into success, as he led their YMCA team with skill, dedication, and heart.",
+        "While still a fierce competitor, Coach James’s greatest passion lies in teaching kids and shaping young minds. He brings patience, encouragement, and structure to every practice, helping players grow not just in their basketball skills, but also in confidence, teamwork, and discipline.",
+        "Parents appreciate his ability to connect with athletes at every level, creating an environment where players feel supported, challenged, and inspired to give their best. For Coach James, the win isn’t just on the scoreboard. It’s watching kids develop as athletes and as people."
+      ]
+    },
+    {
+      "name": "Coach Nikki",
+      "photo": "/images/coach-nikki.jpg",
+      "photoPosition": "50% 20%",
+      "sport": "basketball",
+      "summary": "University of Arizona graduate and a professional fitness trainer for 25+ years, pairing skill work with conditioning.",
+      "bio": [
+        "After a standout high school basketball career, Coach Nikki continued her education at the University of Arizona, earning her Bachelor of Science degree. Combining her love for athletics with her education, she went on to build a remarkable career as a professional fitness trainer for over 25 years.",
+        "Coach Nikki brings that same dedication and expertise to the court, where her passion for basketball shines as brightly as her passion for helping young athletes grow. Her approach blends technical skill development with fitness, discipline, and encouragement, ensuring players not only improve their game but also build strength, resilience, and confidence.",
+        "Parents and players alike are inspired by her ability to motivate, mentor, and uplift.",
+        "For Coach Nikki, every practice is an opportunity to shape both the athlete and the person, creating a foundation for long-term success in sports and in life."
+      ]
+    },
+    {
+      "name": "Coach Ricky",
+      "photo": "/images/coach-ricky.jpg",
+      "photoPosition": "50% 20%",
+      "sport": "basketball",
+      "summary": "Brings playing and coaching experience, with a focus on discipline, fundamentals and teamwork.",
+      "bio": [
+        "Coach Ricky brings both playing and coaching experience to Tucson Basketball Factory, paired with a deep passion for helping young athletes reach their full potential. Ricky began coaching, where he discovered his gift for connecting with kids and motivating them to push past limits.",
+        "Coach Ricky emphasizes discipline, fundamentals, and teamwork while creating an environment where players feel supported and challenged. His coaching style blends competitiveness with encouragement, ensuring every athlete, no matter their skill level, develops both on the court and in character.",
+        "Parents appreciate his energy, mentorship, and the way he inspires athletes to bring their best effort every day.",
+        "For Coach Ricky, basketball is more than a game. It’s a tool to build leaders and lifelong confidence."
+      ]
+    },
+    {
+      "name": "Coach Alyssa",
+      "photo": "/images/coach-alyssa.jpg",
+      "photoPosition": "50% 20%",
+      "sport": "basketball",
+      "summary": "Alyssa Dunne. Tucson native and University of Arizona alum focused on player development.",
+      "bio": [
+        "Alyssa Dunne is a Tucson native and University of Arizona alumna who grew up immersed in Arizona Basketball. From attending games to spending time around the teams her father coached, basketball has always been a central part of her life. Alyssa played through high school and now shares her love for the game with her own children and the athletes at Young Americans. She’s passionate about player development and finds her greatest joy in watching kids grow in confidence each season, especially when they score their very first basket."
+      ]
+    },
+    {
+      "name": "Coach David",
+      "photo": "",
+      "photoPosition": "50% 20%",
+      "sport": "basketball",
+      "summary": "Hooked on basketball since the 1997 Bulls vs. Jazz Finals; started coaching when his kids started playing.",
+      "bio": [
+        "Coach David’s love for basketball was sparked during the iconic 1997 Chicago Bulls vs. Utah Jazz Finals. From that moment on, the game captured his heart. He grew up playing basketball and later transitioned into coaching when his own children began playing. Coach David finds great fulfillment in helping young athletes develop their skills, confidence, and love for the game, while learning lessons that serve them both on and off the court."
+      ]
+    },
+    {
+      "name": "Coach Jennie",
+      "photo": "",
+      "photoPosition": "50% 20%",
+      "sport": "basketball",
+      "summary": "Grew up playing competitive basketball and softball in the Northeast, and believes sports teach life lessons.",
+      "bio": [
+        "Coach Jennie grew up in the Northeast playing competitive basketball and softball from an early age through high school. She believes sports are one of the most powerful ways to teach life lessons and is grateful for the opportunity to support both the skill development and character growth of young athletes as a coach."
+      ]
+    }
+  ]
+}

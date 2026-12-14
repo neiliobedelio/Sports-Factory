@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ site.language }}" data-theme="{{ 'day' if theme == 'device' else 'night' }}">
+<head>
+{% include "partials/head.njk" %}
+</head>
+<body>
+<div class="sb-on" style="min-height: 100vh; background: var(--ground); color: var(--text); font-family: var(--font-text)">
+{% include "partials/nav.njk" %}
+{{ content | safe }}
+{% include "partials/footer.njk" %}
+</div>
+<script src="/js/nav.js"></script>
+{%- for s in scripts or [] %}
+<script src="{{ s }}"></script>
+{%- endfor %}
+</body>
+</html>

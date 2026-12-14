@@ -1,0 +1,5 @@
+{
+  "layout": "layouts/program.njk",
+  "tags": "programs",
+  "permalink": "/{{ page.fileSlug }}/"
+}

@@ -1,0 +1,50 @@
+{
+  "_about": "Old addresses that send visitors (and Google) to the new page. Netlify reads these from the generated _redirects file. Add a row whenever a page moves or is renamed; never delete a row once the site is live.",
+  "redirects": [
+    {
+      "from": "/general-9-1",
+      "to": "/girls-basketball-development-league/",
+      "note": "Wix: Girls Development League"
+    },
+    {
+      "from": "/copy-of-after-school-clinics",
+      "to": "/volleyball-development-league/",
+      "note": "Wix: Volleyball Development League"
+    },
+    {
+      "from": "/general-9-2",
+      "to": "/club-basketball/",
+      "note": "Wix: Club Basketball"
+    },
+    {
+      "from": "/general-9-3",
+      "to": "/basketball-training-academy/",
+      "note": "Wix: Training Academy"
+    },
+    {
+      "from": "/basketball-development-league.html",
+      "to": "/basketball-development-league/",
+      "note": "First static build"
+    },
+    {
+      "from": "/girls-basketball-development-league.html",
+      "to": "/girls-basketball-development-league/",
+      "note": "First static build"
+    },
+    {
+      "from": "/volleyball-development-league.html",
+      "to": "/volleyball-development-league/",
+      "note": "First static build"
+    },
+    {
+      "from": "/club-basketball.html",
+      "to": "/club-basketball/",
+      "note": "First static build"
+    },
+    {
+      "from": "/basketball-training-academy.html",
+      "to": "/basketball-training-academy/",
+      "note": "First static build"
+    }
+  ]
+}

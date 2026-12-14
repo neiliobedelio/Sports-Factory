@@ -1,0 +1,19 @@
+{#- Text on the left; payment details and a flyer on the right.
+    body (Markdown), paymentHeading, payments: [{label, value}], flyer: { src, alt, placeholder } -#}
+{%- import "partials/macros.njk" as ui -%}
+{%- set sid = s.id or "camps" -%}
+<section id="{{ sid }}" class="sec wrap" aria-labelledby="{{ sid }}-h">
+  {{ ui.secHead(s, sid) }}
+  <div class="two">
+    <div class="tsf-tray"><div class="tsf-core" style="padding: var(--space-8); height: 100%; box-sizing: border-box"><div class="prose">{{ s.body | md | safe }}</div></div></div>
+    <div class="tsf-tray"><div class="tsf-core" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); height: 100%; box-sizing: border-box">
+      <h3 class="tsf-headline" style="margin: 0">{{ s.paymentHeading }}</h3>
+      {{ ui.facts(s.payments, "border-top: 0; padding-top: 0; margin: 0") }}
+      {%- if s.flyer and s.flyer.src %}
+      <img class="flyer" src="{{ s.flyer.src }}" alt="{{ s.flyer.alt }}" style="margin-top: auto; width: 100%; border-radius: var(--radius-core)">
+      {%- else %}
+      <div data-picture-slot="" style="margin-top: auto; min-height: 220px; border-radius: var(--radius-core); background: var(--surface-raised); color: var(--text-muted); font-size: 14px; display: grid; place-items: center; text-align: center; padding: 16px">{{ s.flyer.placeholder or "Flyer" }}</div>
+      {%- endif %}
+    </div></div>
+  </div>
+</section>

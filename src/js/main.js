@@ -126,10 +126,10 @@
     if (!reduce) setInterval(function () { if (!hold) go(q + 1); }, 8000);
   })();
 
-  // Countdown to evaluations, Saturday January 16, 2027 at 9 AM (Arizona).
+  // Countdown to evaluations. The date comes from data-target, set from src/_data/evaluations.json ("start").
   var el = document.getElementById('countdown');
   if (el) {
-    var tip = new Date('2027-01-16T09:00:00-07:00').getTime();
+    var tip = new Date(el.dataset.target || '2027-01-16T09:00:00-07:00').getTime();
     var days = Math.max(0, Math.ceil((tip - Date.now()) / 86400000));
     var lit = el.querySelectorAll('span')[1];
     if (lit) lit.textContent = String(Math.min(days, 99)).padStart(2, ' ');

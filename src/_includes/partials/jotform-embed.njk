@@ -1,0 +1,10 @@
+{#- Jotform embed in a tray core. Needs `formKey` (a key in integrations.jotform.forms) and `placeholder`.
+    With no form id yet, shows the placeholder box instead. -#}
+{%- set jf = integrations.jotform.forms | lookup(formKey, "Jotform form") -%}
+{%- if jf.id %}
+<iframe id="JotFormIFrame-{{ jf.id }}" title="{{ jf.name }}" src="https://form.jotform.com/{{ jf.id }}" style="min-width: 100%; max-width: 100%; height: 540px; border: none; border-radius: var(--radius-core); background: #fff" scrolling="no" allow="geolocation; microphone; camera; fullscreen"></iframe>
+<script src="https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js"></script>
+<script>window.jotformEmbedHandler("iframe[id='JotFormIFrame-{{ jf.id }}']", "https://form.jotform.com/");</script>
+{%- else %}
+<div class="embed" style="min-height: 280px; display: grid; place-items: center; text-align: center; color: #46605A">{{ placeholder }}</div>
+{%- endif %}

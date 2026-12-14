@@ -1,0 +1,10 @@
+{#- At a glance: up to four scoreboard numbers with a caption.
+    items: [{ value, caption, color: amber (default) | white }] -#}
+{%- import "partials/macros.njk" as ui -%}
+<section class="sec wrap" aria-label="{{ s.label or 'At a glance' }}" style="padding-top: var(--space-16)">
+  <div class="tsf-tray"><div class="board glance">
+  {%- for it in s.items %}
+      <div>{{ ui.bulb(it.value, "w" if it.color == "white" else "a") }}<span class="cap">{{ it.caption }}</span></div>
+  {%- endfor %}
+  </div></div>
+</section>

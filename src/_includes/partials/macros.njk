@@ -1,0 +1,56 @@
+{#- Small building blocks used by every page. Import with:
+    {% import "partials/macros.njk" as ui %} -#}
+
+{%- macro icon(name, size=20) -%}
+{%- if name == "arrow" -%}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+{%- elif name == "chevron" -%}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+{%- elif name == "pin" -%}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+{%- elif name == "menu" -%}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+{%- elif name == "close" -%}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+{%- elif name == "ball" -%}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"></path></svg>
+{%- elif name == "star" -%}<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="#FFB35C" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"></path></svg>
+{%- endif -%}
+{%- endmacro -%}
+
+{#- A scoreboard number: lit value over unlit 8s. color: a (amber), w (white) or p (prickly pear). -#}
+{%- macro bulb(value, color="a", ghost=false, size=false, roll=false) -%}
+<span class="bulb lit-{{ color }}"{% if roll !== false %} data-roll="{{ roll }}"{% endif %}{% if size %} style="font-size: {{ size }}px"{% endif %}><span class="off" aria-hidden="true">{{ ghost or (value | ghost) }}</span>{{ value }}</span>
+{%- endmacro -%}
+
+{#- Resolve a button's link. A button has a label and one of:
+      href:    any address ("#schedule", "/club-basketball/", "https://…")
+      form:    a key in integrations.jotform.forms
+      payment: a key in integrations.payments.links -#}
+{%- macro buttonHref(b, integrations) -%}
+{%- if b.form -%}{{ (integrations.jotform.forms | lookup(b.form, "Jotform form")).id | formUrl or "#register" }}
+{%- elif b.payment -%}{{ (integrations.payments.links | lookup(b.payment, "payment link")).url }}
+{%- else -%}{{ b.href }}{%- endif -%}
+{%- endmacro -%}
+
+{%- macro external(href) -%}{% if href and ("http" in href) %} target="_blank" rel="noopener"{% endif %}{%- endmacro -%}
+
+{%- macro button(b, integrations, style="primary", extraStyle="") -%}
+{%- set href = buttonHref(b, integrations) -%}
+{%- if style == "bulb" -%}
+<a class="tsf-btn btn-bulb" href="{{ href }}"{{ external(href) }}><span class="bulb lit-p">{{ b.label }}</span><span class="tsf-btn-icon">{{ icon("arrow") }}</span></a>
+{%- elif style == "secondary" -%}
+<a class="tsf-btn tsf-btn-secondary" href="{{ href }}"{{ external(href) }}{% if extraStyle %} style="{{ extraStyle }}"{% endif %}>{{ b.label }}</a>
+{%- else -%}
+<a class="tsf-btn tsf-btn-primary" href="{{ href }}"{{ external(href) }}>{{ b.label }} <span class="tsf-btn-icon">{{ icon("arrow") }}</span></a>
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro facts(list, style="") -%}
+<dl class="facts"{% if style %} style="{{ style }}"{% endif %}>{% for f in list %}<div class="fact"><dt>{{ f.label }}</dt>{% if f.value %}<dd>{{ f.value | mdInline | safe }}</dd>{% endif %}</div>{% endfor %}</dl>
+{%- endmacro -%}
+
+{#- Flyers: one or two flyer images side by side. -#}
+{%- macro flyers(list, style="") -%}
+<div class="flyers n{{ list | length }}"{% if style %} style="{{ style }}"{% endif %}>{% for f in list %}<img class="flyer" src="{{ f.src }}" alt="{{ f.alt }}">{% endfor %}</div>
+{%- endmacro -%}
+
+{%- macro secHead(s, idBase) -%}
+<div class="sec-head">
+    <div>{% if s.eyebrow %}<p class="eyebrow">{{ s.eyebrow }}</p>{% endif %}<h2 id="{{ idBase }}-h" class="tsf-d tsf-d-md">{{ s.heading }}</h2></div>{% if s.intro %}<p class="p-lede" style="max-width: 48ch">{{ s.intro }}</p>{% endif %}
+  </div>
+{%- endmacro -%}

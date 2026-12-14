@@ -1,0 +1,7 @@
+<script type="application/ld+json">{{ site | schemaOrganization | scriptJson | safe }}</script>
+{%- if page.url == "/" %}
+<script type="application/ld+json">{{ evaluations | schemaEvent(site) | scriptJson | safe }}</script>
+{%- endif %}
+{%- if "programs" in (tags or []) %}
+<script type="application/ld+json">{{ title | schemaBreadcrumb(page.url, site) | scriptJson | safe }}</script>
+{%- endif %}
