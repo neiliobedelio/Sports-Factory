@@ -1,4 +1,5 @@
-# Preview on GitHub Pages (https://neiliobedelio.github.io/sports-factory/) on every push to main.
+# Preview on GitHub Pages (https://neiliobedelio.github.io/Sports-Factory/) on every push to main.
+# The prefix must match the repository name exactly, capitals included: GitHub Pages paths are case-sensitive.
 # One-time setup: repo Settings > Pages > Source: "GitHub Actions".
 # The live site deploys from Netlify, not from here.
 name: Pages preview
@@ -25,7 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          PATH_PREFIX: /sports-factory/
+          PATH_PREFIX: /Sports-Factory/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

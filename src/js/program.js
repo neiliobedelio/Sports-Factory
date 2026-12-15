@@ -1,6 +1,6 @@
 (function () {
   // Site root, worked out from this script's own address, so sample files load from any page depth
-  // (and under the GitHub Pages preview's /sports-factory/ prefix).
+  // (and under the GitHub Pages preview's /Sports-Factory/ prefix).
   var ROOT = (document.currentScript && document.currentScript.src || '').replace(/js\/program\.js.*$/, '') || '/';
   // Exposure Events schedule and standings, drawn in the site's own style.
   // Data comes from /api/exposure (netlify/functions/exposure.mjs), which holds the API keys.

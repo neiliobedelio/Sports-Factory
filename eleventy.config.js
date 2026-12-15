@@ -33,7 +33,7 @@ function fill(text) {
 }
 
 export default function (eleventyConfig) {
-  // Set PATH_PREFIX=/sports-factory/ for the GitHub Pages preview; Netlify serves from the root.
+  // Set PATH_PREFIX=/Sports-Factory/ for the GitHub Pages preview; Netlify serves from the root.
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
   for (const dir of ["css", "js", "images", "data"]) eleventyConfig.addPassthroughCopy(`src/${dir}`);
