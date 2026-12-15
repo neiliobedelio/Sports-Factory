@@ -1,0 +1,12 @@
+{#- Cards linking to every other program page (automatic). -#}
+{%- import "partials/macros.njk" as ui -%}
+<section id="more-programs" class="sec wrap" aria-labelledby="more-programs-h">
+  <div class="sec-head">
+    <div><p class="eyebrow">{{ s.eyebrow or "Keep going" }}</p><h2 id="more-programs-h" class="tsf-d tsf-d-md">{{ s.heading or "More programs" }}</h2></div>
+  </div>
+  <div class="more">
+  {%- for p in collections.programs %}{% if p.url != page.url %}
+    <a href="{{ p.url }}"><div style="display: flex; justify-content: space-between; align-items: flex-start"><img src="{{ p.data.menu.badge }}" alt="" width="64" height="64"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></div><b>{{ p.data.title }}</b><span class="sub">{{ p.data.menu.moreSub or p.data.menu.sub }}</span></a>
+  {%- endif %}{% endfor %}
+  </div>
+</section>

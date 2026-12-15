@@ -1,0 +1,29 @@
+{#- Drop-in registration: fee, payment methods, a legal waiver and a Jotform.
+    fee: { price, label }, notice, payment: { label, methods }, waiver: file name in src/_includes/legal/,
+    form: { key (integrations.jotform.forms), heading, text, placeholder } -#}
+{%- import "partials/macros.njk" as ui -%}
+{%- set sid = s.id or "registration" -%}
+<section id="{{ sid }}" class="sec wrap" aria-labelledby="{{ sid }}-h">
+  {{ ui.secHead(s, sid) }}
+  <div class="two">
+    <div class="tsf-tray"><div class="tsf-core" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); height: 100%; box-sizing: border-box">
+      <div class="amt" style="display: flex; align-items: baseline; gap: 12px">{{ ui.bulb(s.fee.price, "a", false, 64) }}<span style="font-weight: 700; color: var(--text-muted)">{{ s.fee.label }}</span></div>
+      {%- if s.notice %}
+      <p style="margin: 0; font-size: 17px; font-weight: 700">{{ s.notice }}</p>
+      {%- endif %}
+      <div class="pay"><b>{{ s.payment.label }}</b><span>{{ s.payment.methods }}</span><a href="tel:{{ site.contact.phone | digits }}">({{ site.contact.phone }})</a></div>
+      {%- if s.waiver %}
+      <details class="waiver">
+        <summary>Liability Release Waiver{{ ui.icon("chevron") }}</summary>
+        <div class="prose">{% include "legal/" + s.waiver + ".html" %}</div>
+      </details>
+      {%- endif %}
+    </div></div>
+    <div class="tsf-tray"><div class="tsf-core" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4); height: 100%; box-sizing: border-box" data-form-slot="{{ s.form.key }}">
+      <h3 class="tsf-headline" style="margin: 0">{{ s.form.heading }}</h3>
+      <p style="margin: 0; color: var(--text-muted)">{{ s.form.text }}</p>
+      {%- set formKey = s.form.key %}{% set placeholder = s.form.placeholder %}
+      {% include "partials/jotform-embed.njk" %}
+    </div></div>
+  </div>
+</section>

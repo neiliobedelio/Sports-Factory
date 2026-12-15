@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+title: Page not found
+noindex: true
+eleventyExcludeFromCollections: true
+seo:
+  title: Page not found | Sports Factory
+  description: That page moved or no longer exists.
+---
+{%- import "partials/macros.njk" as ui -%}
+<section class="wrap" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) 0; box-sizing: border-box">
+  <div style="display: flex; flex-direction: column; gap: var(--space-6); padding: 0 var(--space-6)">
+    <h1 class="bulb lit-a" style="margin: 0; font-size: clamp(96px, 14vw, 180px)"><span class="off" aria-hidden="true">888</span>404</h1>
+    <p class="tsf-d tsf-d-md" style="margin: 0">Out of bounds.</p>
+    <p style="margin: 0; font-size: 19px; line-height: 1.5; color: var(--text-muted); max-width: 48ch">That page moved or no longer exists. Pick a program below or head back to the home court.</p>
+    <div class="tsf-row-flex">{{ ui.button({ label: "Home", href: "/" }, integrations, "bulb") }}</div>
+  </div>
+</section>
+{% set s = {} %}{% include "blocks/more-programs.njk" %}

@@ -1,0 +1,57 @@
+{#- Everything in <head>: title, description, canonical, social cards, structured data, fonts, CSS, analytics.
+    Pages set seo.title / seo.description / seo.image in their front matter (or data file); the rest is automatic. -#}
+{%- set seo = seo or (home.seo if page.url == "/" else {}) -%}
+{%- set pageTitle = seo.title or (title ~ site.seo.titleSuffix) -%}
+{%- set pageDesc = seo.description or site.seo.defaultDescription -%}
+{%- set pageImage = (seo.image or (hero.photo if hero) or site.defaultShareImage) | absUrl -%}
+{%- set canonical = page.url | absUrl -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if theme == "device" %}
+<meta name="color-scheme" content="light dark">
+<script src="/js/theme.js"></script>
+{%- else %}
+<meta name="color-scheme" content="dark">
+{%- endif %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ canonical }}">
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ pageImage }}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ pageTitle }}">
+<meta name="twitter:description" content="{{ pageDesc }}">
+<meta name="twitter:image" content="{{ pageImage }}">
+<meta name="theme-color" content="#0B1F1A">
+<link rel="icon" href="/images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+{%- if site.seo.googleSiteVerification %}
+<meta name="google-site-verification" content="{{ site.seo.googleSiteVerification }}">
+{%- endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Atkinson+Hyperlegible+Next:wght@200..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap">
+<link rel="stylesheet" href="/css/bundle.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/nav.css">
+{%- for sheet in styles or [] %}
+<link rel="stylesheet" href="{{ sheet }}">
+{%- endfor %}
+{% include "partials/schema.njk" %}
+{%- if site.analytics.ga4MeasurementId %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.ga4MeasurementId }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.analytics.ga4MeasurementId }}');</script>
+{%- endif %}
+{%- if site.analytics.metaPixelId %}
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{{ site.analytics.metaPixelId }}');fbq('track','PageView');</script>
+{%- endif %}

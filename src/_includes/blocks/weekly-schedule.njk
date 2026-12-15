@@ -1,0 +1,17 @@
+{#- Fixed weekly sessions (not from a calendar). days: [{ name, sessions: [{ time, ampm, group, meta, tag }] }], note (Markdown) -#}
+{%- import "partials/macros.njk" as ui -%}
+{%- set sid = s.id or "schedule" -%}
+<section id="{{ sid }}" class="sec wrap" aria-labelledby="{{ sid }}-h">
+  {{ ui.secHead(s, sid) }}
+  <div class="two">
+  {%- for d in s.days %}
+    <div class="tsf-tray"><div class="tsf-core">
+      <h3 class="tsf-headline" style="margin-bottom: var(--space-2)">{{ d.name }}</h3>
+      <div class="tsf-sched">{% for x in d.sessions %}<div class="tsf-game"><div class="tsf-game-time" style="font-size: 32px">{{ ui.bulb(x.time | padTime, "w", "88:88") }}<small>{{ x.ampm }}</small></div><div class="tsf-game-teams"><b>{{ x.group }}</b><span class="tsf-game-meta">{{ x.meta }}</span></div><span class="tsf-tag {{ (x.sport or sport) | tagClass }}">{{ x.tag or ((x.sport or sport) | capitalize) }}</span></div>{% endfor %}</div>
+    </div></div>
+  {%- endfor %}
+  </div>
+  {%- if s.note %}
+  <p class="embed-note">{{ s.note | mdInline | safe }}</p>
+  {%- endif %}
+</section>

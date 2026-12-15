@@ -1,0 +1,16 @@
+{#- Price cards. plans: [{ name, price, per, details: [lines], button: { label, payment | href | form } }] -#}
+{%- import "partials/macros.njk" as ui -%}
+{%- set sid = s.id or "pricing" -%}
+<section id="{{ sid }}" class="sec wrap" aria-labelledby="{{ sid }}-h">
+  {{ ui.secHead(s, sid) }}
+  <div class="price-grid">
+  {%- for p in s.plans %}
+    <div class="tsf-tray"><div class="tsf-core price" style="padding: var(--space-8); height: 100%; box-sizing: border-box">
+      <h3>{{ p.name }}</h3>
+      <div class="amt">{{ ui.bulb(p.price) }}<span class="per">{{ p.per }}</span></div>
+      <p>{{ p.details | join("<br>") | safe }}</p>
+      <div style="margin-top: auto; padding-top: var(--space-2)">{{ ui.button(p.button, integrations) }}</div>
+    </div></div>
+  {%- endfor %}
+  </div>
+</section>

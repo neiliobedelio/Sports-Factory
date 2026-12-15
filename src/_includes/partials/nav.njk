@@ -1,0 +1,36 @@
+{#- Nav island and phone menu. The Programs list is every page in src/programs/, sorted by its "order". -#}
+{%- import "partials/macros.njk" as ui -%}
+{%- macro progLink(p) -%}
+<a class="prog-link" href="{{ p.url }}"><img src="{{ p.data.menu.badge }}" alt="" width="44" height="44"><span><b>{{ p.data.title }}</b><small>{{ p.data.menu.sub }}</small></span></a>
+{%- endmacro -%}
+
+<!-- Join Today: fixed, top right -->
+<a class="join-fab" href="{{ site.nav.joinButton.href }}">{{ ui.icon("ball") }}<span>{{ site.nav.joinButton.label }}</span></a>
+
+<!-- Nav island: always visible -->
+<div class="wrap nav-wrap" style="position: sticky; top: 16px; z-index: 10; display: flex; justify-content: center; padding: 16px var(--space-8) 0; box-sizing: border-box">
+  <header class="tsf-island">
+    <a class="tsf-wordmark nav-logo" href="/" aria-label="{{ site.name }} home" style="display: block; padding: 4px 0"><img src="{{ site.logo }}" alt="{{ site.name }}" style="display: block; height: 40px; width: auto"></a>
+    <nav aria-label="Main"><div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-programs">Programs{{ ui.icon("chevron", 16) }}</button>
+        <div class="nav-dd-panel" id="nav-programs" hidden>
+          {%- for p in collections.programs %}
+          {{ progLink(p) }}
+          {%- endfor %}
+          <a class="prog-all" href="{{ site.nav.compareHref }}">{{ site.nav.compareLabel }}{{ ui.icon("arrow", 16) }}</a>
+        </div>
+      </div>{% for l in site.nav.links %}<a href="{{ l.href }}">{{ l.label }}</a>{% endfor %}</nav>
+    <div class="tsf-row-flex" style="flex-wrap: nowrap">
+      <a class="tsf-btn tsf-btn-secondary nav-sched" href="{{ site.nav.scheduleButton.href }}">{{ site.nav.scheduleButton.label }}</a>
+      <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="m-menu" style="place-items: center; width: 48px; height: 48px; border: 1px solid var(--control-border); border-radius: var(--radius-pill); background: transparent; color: var(--text); cursor: pointer">
+        {{ ui.icon("menu", 22) }}
+      </button>
+    </div>
+  </header>
+  <div class="m-menu" id="m-menu" hidden>
+    <h2>Programs</h2>
+    {%- for p in collections.programs %}
+    {{ progLink(p) }}
+    {%- endfor %}
+    <div class="m-links">{% for l in site.nav.links.concat(site.nav.menuExtraLinks) %}<a href="{{ l.href }}">{{ l.label }}</a>{% endfor %}</div>
+  </div>
+</div>

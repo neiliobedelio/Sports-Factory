@@ -1,0 +1,14 @@
+{#- Facts list (dates, places, contacts) next to flyers. eyebrow, heading, facts: [{label, value}], flyers: [{src, alt}] -#}
+{%- import "partials/macros.njk" as ui -%}
+{%- set sid = s.id or "details" -%}
+<section id="{{ sid }}" class="sec wrap" aria-labelledby="{{ sid }}-h">
+  {{ ui.secHead(s, sid) }}
+  <div class="two">
+    <div class="tsf-tray"><div class="tsf-core" style="padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4); height: 100%; box-sizing: border-box">
+      {{ ui.facts(s.facts, "border-top: 0; padding-top: 0; margin: 0") }}
+    </div></div>
+    {%- if s.flyers and s.flyers.length %}
+    <div class="tsf-tray">{{ ui.flyers(s.flyers, "min-height: 0; height: 100%; box-sizing: border-box") }}</div>
+    {%- endif %}
+  </div>
+</section>

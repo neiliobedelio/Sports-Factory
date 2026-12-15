@@ -1,0 +1,76 @@
+{
+  "name": "Sports Factory",
+  "legalName": "Tucson Basketball Factory",
+  "tagline": "Youth basketball and volleyball in Tucson",
+  "brands": "Tucson Basketball Factory and Tucson Volleyball Factory",
+  "url": "https://www.sportsfactory.info",
+  "language": "en",
+  "logo": "/images/logo-night.png",
+  "defaultShareImage": "/images/hero.webp",
+
+  "contact": {
+    "person": "Coach Joe",
+    "phone": "520-347-0709",
+    "email": "YaBasketballTraining@gmail.com"
+  },
+
+  "locations": {
+    "tanque-verde": {
+      "name": "Tanque Verde Lutheran Church",
+      "street": "8625 E. Tanque Verde Rd.",
+      "city": "Tucson",
+      "state": "AZ",
+      "zip": "85749",
+      "mapsUrl": "https://maps.google.com/?q=8625+E+Tanque+Verde+Rd+Tucson+AZ+85749"
+    },
+    "christ-presbyterian": {
+      "name": "Christ Presbyterian Church",
+      "street": "6565 E. Broadway Blvd.",
+      "city": "Tucson",
+      "state": "AZ",
+      "zip": "",
+      "mapsUrl": "https://maps.google.com/?q=6565+E+Broadway+Blvd+Tucson+AZ"
+    }
+  },
+  "homeLocation": "tanque-verde",
+
+  "nav": {
+    "links": [
+      { "label": "Coaches", "href": "/#coaches" },
+      { "label": "Foundation", "href": "/#foundation" }
+    ],
+    "menuExtraLinks": [
+      { "label": "See schedule", "href": "/schedule/" },
+      { "label": "Contact us", "href": "/#contact" }
+    ],
+    "scheduleButton": { "label": "See schedule", "href": "/schedule/" },
+    "joinButton": { "label": "Join Today!", "href": "/#evaluations" },
+    "compareLabel": "Compare all programs",
+    "compareHref": "/#programs"
+  },
+
+  "footer": {
+    "headline": "We go beyond the game.",
+    "foundation": { "label": "TBF Foundation", "href": "/#foundation" },
+    "sponsorLogo": { "src": "", "alt": "Under Armour", "placeholder": "Under Armour mark" },
+    "contactButton": { "label": "Contact us", "href": "/#contact" }
+  },
+
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "googleReviews": ""
+  },
+
+  "seo": {
+    "titleSuffix": " | Sports Factory, Tucson",
+    "defaultDescription": "Tucson Basketball Factory and Tucson Volleyball Factory. Youth leagues, club teams, training and clinics in Tucson, Arizona.",
+    "googleSiteVerification": ""
+  },
+
+  "analytics": {
+    "ga4MeasurementId": "",
+    "metaPixelId": ""
+  }
+}

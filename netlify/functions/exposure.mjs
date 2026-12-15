@@ -8,14 +8,13 @@
 //   EXPOSURE_API_KEY, EXPOSURE_SECRET_KEY   from the event director dashboard (/directors#api)
 //   Optional per-sport overrides: EXPOSURE_API_KEY_VOLLEYBALL, EXPOSURE_SECRET_KEY_VOLLEYBALL
 import { createHmac } from 'node:crypto';
+import integrations from '../../src/_data/integrations.json' with { type: 'json' };
 
-// Only these events can be requested, so the function can't be used as an open proxy.
-// Update each season (also update the data-event attributes on the program pages).
-const EVENTS = {
-  279900: 'basketball', // Basketball Development League, Fall 2026
-  279956: 'basketball', // Girls Development League, Fall 2026
-  279980: 'volleyball', // Volleyball Development League, Fall 2026
-};
+// Only events listed in src/_data/integrations.json (exposure.events) can be requested,
+// so the function can't be used as an open proxy. New season: change the ids there.
+const EVENTS = Object.fromEntries(
+  Object.values(integrations.exposure.events).map((e) => [Number(e.id), e.sport]),
+);
 
 const json = (status, body, cache) => new Response(JSON.stringify(body), {
   status,

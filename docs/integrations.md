@@ -33,7 +33,7 @@ Coach Nikki owns and manages the calendars. Keep one public calendar per sport (
 
 Put the court in Location (`Court 1, Tanque Verde Lutheran Church`) and leave the description for notes to parents. A title without brackets still shows, untagged, so a typo never hides a game.
 
-1. **Preferred: render our own rows.** Fetch events from the Google Calendar API (`events.list` on the public calendar ID) with an API key restricted to the site's domain and to the Calendar API. Map each event to a `ScheduleRow`: start time in `score`/bulb style, title as the matchup, location as the court. Tag rows from the title pattern above.
+1. **In use (Dec 14, 2026): our own rows.** `netlify/functions/calendar.mjs` calls `events.list` on each public calendar (IDs in `src/_data/integrations.json`) with `GOOGLE_CALENDAR_API_KEY`, which stays on the server, and `js/calendar.js` draws the rows: start time in bulbs, title as the matchup, division tag from the brackets, location linked to Maps. Sample events stand in on previews until the IDs and key are set.
 2. **Fallback: the Google embed iframe.** Light only. Set `bgcolor` to `#FFFFFF`, hide the title, print and tabs, use Agenda view on phones, and lock the page to Day.
 3. **Always add** "Add to my calendar" (the calendar's public subscribe link) under the tray. For parents this is worth more than the page itself.
 

@@ -1,0 +1,41 @@
+{
+  "_about": "Hero slideshow on the homepage, in order. 'position' is the CSS object-position (which part of the photo stays in frame).",
+  "slides": [
+    {
+      "src": "/images/hero.webp",
+      "position": "50% 33.5404%",
+      "caption": "Development league",
+      "alt": "Player in a white jersey dribbling up the court"
+    },
+    {
+      "src": "/images/slide-club.jpg",
+      "position": "50% 58%",
+      "caption": "Club basketball",
+      "alt": "Two players battling for the ball during a game"
+    },
+    {
+      "src": "/images/slide-volleyball.jpg",
+      "position": "50% 40%",
+      "caption": "Tucson Volleyball Factory",
+      "alt": "Volleyball players celebrating a point at the net"
+    },
+    {
+      "src": "/images/slide-academy.jpg",
+      "position": "50% 30%",
+      "caption": "Training academy",
+      "alt": "Athlete with a basketball on his shoulder"
+    },
+    {
+      "src": "/images/slide-girls.jpg",
+      "position": "50% 22%",
+      "caption": "Girls division",
+      "alt": "Two girls in black with a basketball in the gym"
+    },
+    {
+      "src": "/images/slide-serve.jpg",
+      "position": "50% 25%",
+      "caption": "Volleyball development league",
+      "alt": "Volleyball player reaching up to serve"
+    }
+  ]
+}

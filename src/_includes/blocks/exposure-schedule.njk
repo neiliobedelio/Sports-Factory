@@ -1,0 +1,13 @@
+{#- Games and results from Exposure Events, drawn by js/program.js.
+    event: a key in integrations.exposure.events -#}
+{%- set ev = integrations.exposure.events | lookup(s.event, "Exposure event") -%}
+<section id="{{ s.id or 'schedule' }}" class="sec wrap" aria-labelledby="{{ s.id or 'schedule' }}-h">
+  <div class="sec-head">
+    <div><p class="eyebrow">{{ s.eyebrow or ev.season }}</p><h2 id="{{ s.id or 'schedule' }}-h" class="tsf-d tsf-d-md">{{ s.heading or "Schedule" }}</h2></div>
+  </div>
+  <div class="exp" data-exp="games" data-event="{{ ev.id }}" data-sport="{{ ev.sport }}">
+    <div class="exp-bar"><div class="ptabs exp-div" role="group" aria-label="Division" hidden></div><div class="ptabs exp-when" role="group" aria-label="Show"><button type="button" class="ptab on" data-when="results" aria-pressed="true">Results</button><button type="button" class="ptab" data-when="upcoming" aria-pressed="false">Upcoming</button></div><span class="exp-sample" hidden>Sample data</span></div>
+    <div class="tsf-tray"><div class="tsf-core exp-body" aria-live="polite"><p class="exp-msg">Loading the schedule…</p></div></div>
+    <p class="embed-note"><span data-exp-updated></span>Full schedule on <a href="{{ ev | exposureUrl }}" target="_blank" rel="noopener">Exposure Events</a>.</p>
+  </div>
+</section>

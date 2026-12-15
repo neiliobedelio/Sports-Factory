@@ -1,0 +1,21 @@
+{
+  "_about": "The next evaluation day. Drives the homepage countdown, the scoreboard strip, the 'Jan 16' chapter and the times list. 'start' is the first session in Arizona time (-07:00) and is what the countdown counts down to.",
+  "start": "2027-01-16T09:00:00-07:00",
+  "shortDate": "Jan 16",
+  "longDate": "Saturday, January 16, 2027",
+  "location": "tanque-verde",
+  "countdownLabel": "Days to tip-off",
+  "intro": "Tip-off is January 16. Every player is evaluated first, so teams stay small and balanced with real playing time.",
+  "stripTags": [
+    { "sport": "basketball", "label": "Basketball 9 AM" },
+    { "sport": "volleyball", "label": "Volleyball 3 PM" }
+  ],
+  "sessions": [
+    { "time": "9:00", "ampm": "AM", "group": "Pre-K and kindergarten", "program": "Coed development league", "sport": "basketball" },
+    { "time": "10:00", "ampm": "AM", "group": "Grades 1 to 3", "program": "Coed development league", "sport": "basketball" },
+    { "time": "11:00", "ampm": "AM", "group": "Grades 4 to 6", "program": "Coed development league", "sport": "basketball" },
+    { "time": "12:00", "ampm": "PM", "group": "Grade 7 to high school", "program": "Coed development league", "sport": "basketball" },
+    { "time": "1:00", "ampm": "PM", "group": "Girls league", "program": "Girls development league", "sport": "basketball" },
+    { "time": "3:00", "ampm": "PM", "group": "Volleyball league", "program": "Volleyball development league", "sport": "volleyball" }
+  ]
+}

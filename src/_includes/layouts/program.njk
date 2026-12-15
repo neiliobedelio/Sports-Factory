@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+styles: ["/css/program.css"]
+scripts: ["/js/program.js", "/js/calendar.js"]
+---
+{#- Program page: the hero, then each entry in "sections" from the page's front matter,
+    drawn by the matching file in src/_includes/blocks/ (type: about -> blocks/about.njk). -#}
+{%- import "partials/macros.njk" as ui -%}
+<section id="top" class="wrap" style="max-width: 1424px; margin: 0 auto; padding: var(--space-6) var(--space-8) 0; box-sizing: border-box">
+  <div class="p-hero">
+    <img class="photo" src="{{ hero.photo }}" alt="" style="object-position: {{ hero.position or '50% 50%' }}">
+    <div class="scrim" aria-hidden="true"></div>
+    <img class="badge" src="{{ hero.badge or menu.badge }}" alt="">
+  </div>
+  <div class="p-head">
+    <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+      <p class="crumbs"><a href="/#programs">Programs</a><span aria-hidden="true">/</span><span class="tsf-tag {{ sport | tagClass }}">{{ sport | capitalize }}</span></p>
+      <h1 class="tsf-d tsf-d-xl" style="font-size: clamp(52px, 6.4vw, 92px); line-height: .92">{{ title }}</h1>
+      <p class="p-lede">{{ hero.lede }}</p>
+    </div>
+    <div class="p-actions">{{ ui.button(hero.primary, integrations, "bulb") }}{% if hero.secondary %}{{ ui.button(hero.secondary, integrations, "secondary", "height: 60px") }}{% endif %}</div>
+  </div>
+</section>
+{% for section in sections %}
+{%- set s = section %}
+{% include "blocks/" + section.type + ".njk" %}
+{%- endfor %}

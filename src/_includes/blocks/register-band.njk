@@ -1,0 +1,8 @@
+{#- Closing call to action. heading, text (Markdown, one line), button: { label, href | form | payment } -#}
+{%- import "partials/macros.njk" as ui -%}
+<section class="sec wrap" aria-label="Register">
+  <div class="tsf-tray"><div class="tsf-core band">
+    <div style="display: flex; flex-direction: column; gap: var(--space-3)"><h2 class="tsf-d tsf-d-md">{{ s.heading }}</h2><p style="margin: 0; font-size: 17px; color: var(--text-muted)">{{ s.text | mdInline | safe }}</p></div>
+    <div class="tsf-row-flex">{{ ui.button(s.button, integrations) }}</div>
+  </div></div>
+</section>

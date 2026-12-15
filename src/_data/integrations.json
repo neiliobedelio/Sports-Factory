@@ -1,0 +1,90 @@
+{
+  "_about": "Every third-party ID and link the site uses. Pages refer to these by key (the names on the left), never by raw ID, so a new season or a new form is a one-line change here. netlify/functions/exposure.mjs reads the Exposure events from this file too.",
+  "exposure": {
+    "_about": "Exposure Events (schedule, scores, standings). Only events listed here can be requested through /api/exposure. 'sport' picks the Exposure subdomain and the API keys (see README).",
+    "events": {
+      "basketball-development-league": {
+        "id": 279900,
+        "sport": "basketball",
+        "season": "Fall 2026",
+        "name": "Basketball Development League, Fall 2026"
+      },
+      "girls-basketball-development-league": {
+        "id": 279956,
+        "sport": "basketball",
+        "season": "Fall 2026",
+        "name": "Girls Development League, Fall 2026"
+      },
+      "volleyball-development-league": {
+        "id": 279980,
+        "sport": "volleyball",
+        "season": "Fall 2026",
+        "name": "Volleyball Development League, Fall 2026"
+      }
+    }
+  },
+  "jotform": {
+    "_about": "Jotform forms. Buttons use https://form.jotform.com/<id>. A form with an empty id shows a placeholder instead of a broken link.",
+    "forms": {
+      "basketball-league-registration": {
+        "id": "221721249989164",
+        "name": "Basketball league registration (coed and girls)"
+      },
+      "volleyball-league-registration": {
+        "id": "260255992546062",
+        "name": "Volleyball league registration"
+      },
+      "training-academy-registration": {
+        "id": "",
+        "name": "Training Academy registration and waiver (not built yet)"
+      },
+      "contact": {
+        "id": "",
+        "name": "Contact form (not built yet)"
+      }
+    }
+  },
+  "payments": {
+    "_about": "Checkout links for club fees. These still point at the old Wix pricing plans; replace each url with the new payment link before the Wix site is shut off.",
+    "links": {
+      "club-4th-and-under-monthly": {
+        "url": "https://www.sportsfactory.info/general-9-2#payments",
+        "provider": "Wix (old site)"
+      },
+      "club-5th-and-up-monthly": {
+        "url": "https://www.sportsfactory.info/general-9-2#payments",
+        "provider": "Wix (old site)"
+      },
+      "club-4th-and-under-partial": {
+        "url": "https://www.sportsfactory.info/general-9-2#payments",
+        "provider": "Wix (old site)"
+      },
+      "club-5th-and-up-partial": {
+        "url": "https://www.sportsfactory.info/general-9-2#payments",
+        "provider": "Wix (old site)"
+      }
+    }
+  },
+  "googleCalendar": {
+    "_about": "Coach Nikki's public Google Calendars, drawn on the Schedule page and in any 'calendar' section. Paste each calendar's ID (Google Calendar > Settings for the calendar > Integrate calendar > Calendar ID). The API key goes in Netlify as GOOGLE_CALENDAR_API_KEY, never here. While an ID is empty, previews show sample events and the live site shows a link to contact us instead. Event titles follow [Division] Team vs Opponent (see docs/integrations.md).",
+    "timeZone": "America/Phoenix",
+    "daysAhead": 60,
+    "calendars": {
+      "basketball": {
+        "id": "",
+        "name": "Basketball",
+        "sport": "basketball"
+      },
+      "volleyball": {
+        "id": "",
+        "name": "Volleyball",
+        "sport": "volleyball"
+      },
+      "evaluations": {
+        "id": "",
+        "name": "Evaluations and clinics",
+        "sport": "basketball"
+      }
+    }
+  }
+}
