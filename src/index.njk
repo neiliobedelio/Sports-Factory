@@ -82,7 +82,7 @@ scripts: ["/js/main.js"]
 <!-- League logos -->
 <section class="wrap chapter" aria-label="{{ home.leagues.eyebrow }}" style="max-width: 1424px; margin: 0 auto; padding: var(--space-40) var(--space-8) 0; box-sizing: border-box">
   <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4); text-align: center; padding-bottom: var(--space-12)">
-    <p style="margin: 0; font-weight: 700; font-size: 15px; color: var(--brand)">{{ home.leagues.eyebrow }}</p>
+    <p style="margin: 0; font-weight: 700; font-size: 15px; color: var(--brand-text)">{{ home.leagues.eyebrow }}</p>
     <h2 class="tsf-d tsf-d-md">{{ home.leagues.heading }}</h2>
   </div>
   <div class="leagues">
@@ -139,7 +139,7 @@ scripts: ["/js/main.js"]
       <h2 class="bulb lit-w" data-roll="2" style="margin: 0; font-size: clamp(72px, 8vw, 112px)"><span class="off" aria-hidden="true">{{ evaluations.shortDate | ghost }}</span>{{ evaluations.shortDate }}</h2>
       <p style="margin: 0; font-size: 19px; line-height: 1.5">{{ evaluations.intro }}</p>
       <div style="display: flex; gap: var(--space-3); align-items: flex-start">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px; color: var(--brand)"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px; color: var(--brand-text)"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
         <div><div style="font-weight: 700; font-size: 17px">{{ loc.name }}</div><div style="font-size: 14px; color: var(--text-muted)">{{ loc.street }}, {{ loc.city }}, {{ loc.state }} {{ loc.zip }}</div></div>
       </div>
       <div class="tsf-row-flex">
@@ -179,7 +179,7 @@ scripts: ["/js/main.js"]
       <div style="padding: var(--space-4) var(--space-4) var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); flex-grow: 1">
         <h3 style="margin: 0; font-weight: 700; font-size: 21px">{{ c.name }}</h3>
         <p style="margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-muted)">{{ c.summary }}</p>
-        <button type="button" class="read-bio" data-coach="{{ loop.index0 }}" aria-expanded="false" aria-controls="bio" style="margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0; border: 0; background: none; font: 700 15px/1 var(--font-text); color: var(--brand); cursor: pointer">Read bio<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></button>
+        <button type="button" class="read-bio" data-coach="{{ loop.index0 }}" aria-expanded="false" aria-controls="bio" style="margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0; border: 0; background: none; font: 700 15px/1 var(--font-text); color: var(--brand-text); cursor: pointer">Read bio<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></button>
       </div>
     </article>
   {%- endfor %}

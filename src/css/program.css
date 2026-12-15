@@ -1,7 +1,7 @@
 /* Program pages: shared section layout (hero, at a glance, about, schedule, standings, teams, register, more programs) */
 .crumbs{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--text-muted)}
 .crumbs a{color:var(--text-muted);text-decoration:none}
-.crumbs a:hover{color:var(--brand)}
+.crumbs a:hover{color:var(--brand-text)}
 .p-hero{position:relative;height:clamp(360px,42vw,600px);border-radius:var(--radius-tray);overflow:hidden;background:var(--surface-raised)}
 .p-hero > img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .p-hero .scrim{position:absolute;inset:0;background:linear-gradient(to top right,rgba(11,31,26,.85) 0%,rgba(11,31,26,0) 55%)}
@@ -17,7 +17,7 @@
 .sec{max-width:1424px;margin:0 auto;padding:var(--space-24) var(--space-8) 0;box-sizing:border-box}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--space-6);padding:0 var(--space-6) var(--space-8)}
 .sec-head h2{margin:0}
-.eyebrow{margin:0 0 var(--space-3);font-weight:700;font-size:15px;color:var(--brand)}
+.eyebrow{margin:0 0 var(--space-3);font-weight:700;font-size:15px;color:var(--brand-text)}
 .prose{display:flex;flex-direction:column;gap:var(--space-4);max-width:68ch}
 .prose p{margin:0;font-size:17px;line-height:1.65}
 .prose ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.55}
@@ -56,7 +56,7 @@
 .more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4)}
 .more a{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:var(--radius-tray);background:var(--surface);color:var(--text);text-decoration:none;transition:background-color var(--dur-ui)}
 .more a:hover{background:var(--surface-raised);color:var(--text)}
-.more a:hover .arr{color:var(--brand);transform:translate(2px,-2px)}
+.more a:hover .arr{color:var(--brand-text);transform:translate(2px,-2px)}
 .more img{width:64px;height:64px;border-radius:50%}
 .more b{font-size:19px;line-height:1.25}
 .more span.sub{font-size:15px;color:var(--text-muted)}
@@ -143,7 +143,7 @@
 .cal-notes{font-size:14px;line-height:1.45;color:var(--text-muted)}
 .cal-kind{font:700 13px/1 var(--font-text);color:var(--text-muted);letter-spacing:.02em}
 .cal .exp-meta a{color:var(--text-muted)}
-.cal .exp-meta a:hover{color:var(--brand)}
+.cal .exp-meta a:hover{color:var(--brand-text)}
 .cal-row .exp-time small{white-space:nowrap}
 .cal-more{margin:var(--space-6) 0 0;text-align:center}
 .cal-subscribe{margin-top:var(--space-8);padding-top:var(--space-6);border-top:1px solid var(--line)}
