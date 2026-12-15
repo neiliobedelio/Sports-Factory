@@ -18,10 +18,12 @@
       <div id="foundation" style="display: flex; flex-direction: column; gap: var(--space-2)">
         <div style="font-weight: 700; font-size: 15px; color: var(--text-muted)">Foundation</div>
         <a href="{{ site.footer.foundation.href }}" style="font-size: 17px; font-weight: 700">{{ site.footer.foundation.label }}</a>
-        {%- if site.footer.sponsorLogo.src %}
-        <img src="{{ site.footer.sponsorLogo.src }}" alt="{{ site.footer.sponsorLogo.alt }}" style="width: 140px; height: 64px; object-fit: contain; margin-top: var(--space-4)">
-        {%- else %}
-        <div data-picture-slot="contain" style="width: 140px; height: 64px; margin-top: var(--space-4); border-radius: var(--radius-field); background: var(--surface-raised); color: var(--text-muted); font-size: 14px; display: flex; align-items: center; justify-content: center">{{ site.footer.sponsorLogo.placeholder }}</div>
+        {%- if site.footer.sponsorLogos and site.footer.sponsorLogos.length %}
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin-top: var(--space-4)">
+          {%- for logo in site.footer.sponsorLogos %}
+          <img src="{{ logo.src }}" alt="{{ logo.alt }}" height="64" style="height: 64px; width: auto; max-width: 140px; object-fit: contain" loading="lazy">
+          {%- endfor %}
+        </div>
         {%- endif %}
       </div>
     </div>
