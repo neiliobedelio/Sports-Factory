@@ -52,7 +52,10 @@
   "footer": {
     "headline": "We go beyond the game.",
     "foundation": { "label": "TBF Foundation", "href": "/#foundation" },
-    "sponsorLogo": { "src": "", "alt": "Under Armour", "placeholder": "Under Armour mark" },
+    "sponsorLogos": [
+      { "src": "/images/under-armour-future.webp", "alt": "UA Future, Under Armour circuit" },
+      { "src": "/images/under-armour-rise.webp", "alt": "UA Rise, Under Armour circuit" }
+    ],
     "contactButton": { "label": "Contact us", "href": "/#contact" }
   },
 
