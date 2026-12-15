@@ -56,7 +56,7 @@ body, .form-all { background:#FFFFFF; font-family:"Atkinson Hyperlegible Next", 
 .form-textbox, .form-dropdown, .form-textarea { background:#FFFFFF; color:#0B1F1A; border:1px solid #6E8A82; border-radius:12px; min-height:48px; font-size:17px; }
 .form-textbox:focus, .form-dropdown:focus, .form-textarea:focus { outline:3px solid #005FCC; outline-offset:2px; }
 .form-error-message { background:none; color:#8E1A12; font-weight:700; }
-.form-submit-button { background:#C2134A; color:#FFFFFF; border-radius:999px; padding:14px 28px; font-weight:700; border:0; }
+.form-submit-button { background:#D11414; color:#FFFFFF; border-radius:999px; padding:14px 28px; font-weight:700; border:0; }
 
 @media (prefers-color-scheme: dark) {
   body, .form-all { background:#12302A; color:#EEF3F0; }
@@ -65,7 +65,7 @@ body, .form-all { background:#FFFFFF; font-family:"Atkinson Hyperlegible Next", 
   .form-textbox, .form-dropdown, .form-textarea { background:#0B1F1A; color:#EEF3F0; border-color:#6E9A8E; }
   .form-textbox:focus, .form-dropdown:focus, .form-textarea:focus { outline-color:#56C8E0; }
   .form-error-message { color:#FFB4A8; }
-  .form-submit-button { background:#FF5C87; color:#0B1F1A; }
+  .form-submit-button { background:#EC1919; color:#FFFFFF; }
 }
 ```
 

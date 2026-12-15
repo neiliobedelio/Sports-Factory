@@ -12,7 +12,7 @@
 {%- endif -%}
 {%- endmacro -%}
 
-{#- A scoreboard number: lit value over unlit 8s. color: a (amber), w (white) or p (prickly pear). -#}
+{#- A scoreboard number: lit value over unlit 8s. color: a (amber), w (white) or p (Factory red). -#}
 {%- macro bulb(value, color="a", ghost=false, size=false, roll=false) -%}
 <span class="bulb lit-{{ color }}"{% if roll !== false %} data-roll="{{ roll }}"{% endif %}{% if size %} style="font-size: {{ size }}px"{% endif %}><span class="off" aria-hidden="true">{{ ghost or (value | ghost) }}</span>{{ value }}</span>
 {%- endmacro -%}
